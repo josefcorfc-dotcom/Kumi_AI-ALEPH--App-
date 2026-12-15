@@ -9,14 +9,18 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dashboard
+import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Psychology
+import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import com.example.data.NeurobinViewModel
 import com.example.ui.DashboardScreen
 import com.example.ui.GeminiAuditScreen
+import com.example.ui.KumiEngineScreen
+import com.example.ui.KumiUiScreen
 import com.example.ui.MapScreen
 import com.example.ui.theme.MyApplicationTheme
 
@@ -40,20 +44,32 @@ class MainActivity : ComponentActivity() {
                             NavigationBarItem(
                                 selected = currentTab == 0,
                                 onClick = { currentTab = 0 },
-                                icon = { Icon(Icons.Default.Dashboard, contentDescription = "Dashboard") },
+                                icon = { Icon(Icons.Default.Dashboard, contentDescription = "Telemetría") },
                                 label = { Text("Telemetría") }
                             )
                             NavigationBarItem(
                                 selected = currentTab == 1,
                                 onClick = { currentTab = 1 },
-                                icon = { Icon(Icons.Default.Psychology, contentDescription = "Gemini AI") },
-                                label = { Text("IA Neural") }
+                                icon = { Icon(Icons.Default.Layers, contentDescription = "Kumi Engine") },
+                                label = { Text("Engine") }
                             )
                             NavigationBarItem(
                                 selected = currentTab == 2,
                                 onClick = { currentTab = 2 },
+                                icon = { Icon(Icons.Default.SmartToy, contentDescription = "Kumi-UI") },
+                                label = { Text("Kumi-UI") }
+                            )
+                            NavigationBarItem(
+                                selected = currentTab == 3,
+                                onClick = { currentTab = 3 },
+                                icon = { Icon(Icons.Default.Psychology, contentDescription = "IA Neural") },
+                                label = { Text("IA Neural") }
+                            )
+                            NavigationBarItem(
+                                selected = currentTab == 4,
+                                onClick = { currentTab = 4 },
                                 icon = { Icon(Icons.Default.Map, contentDescription = "Ubicación Maps") },
-                                label = { Text("Ubicación") }
+                                label = { Text("Mapa") }
                             )
                         }
                     }
@@ -67,10 +83,16 @@ class MainActivity : ComponentActivity() {
                             onRequestAudit = { viewModel.requestQuantumAudit() },
                             modifier = Modifier.padding(innerPadding)
                         )
-                        1 -> GeminiAuditScreen(
+                        1 -> KumiEngineScreen(
                             modifier = Modifier.padding(innerPadding)
                         )
-                        2 -> MapScreen(
+                        2 -> KumiUiScreen(
+                            modifier = Modifier.padding(innerPadding)
+                        )
+                        3 -> GeminiAuditScreen(
+                            modifier = Modifier.padding(innerPadding)
+                        )
+                        4 -> MapScreen(
                             modifier = Modifier.padding(innerPadding)
                         )
                     }

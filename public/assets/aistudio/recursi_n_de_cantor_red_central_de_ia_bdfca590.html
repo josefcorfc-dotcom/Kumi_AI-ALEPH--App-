@@ -1,0 +1,519 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recursión de Cantor — Red Central de Inteligencia Artificial (NeuroBIN)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6F8F2',
+        'on-secondary-container': '#173532',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#552007',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'success': '#005C55',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F8F2',
+        'on-success-container': '#003733',
+        'background': '#F7FAF8',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-dim': '#D7DBD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'surface-container-highest': '#E0E3E1',
+        'on-surface': '#181C1C',
+        'surface-variant': '#D9E5E2',
+        'on-surface-variant': '#3E4947',
+        'outline': '#56615F',
+        'outline-variant': '#BDC9C6',
+        'inverse-surface': '#2D3130',
+        'inverse-on-surface': '#EEF1F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Identity & Shared Navigation Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-page-margin py-md flex flex-wrap items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">neurology</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recursión de Cantor — Red Central IA</h1>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant">∞ - n = NeuroBIN</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container">H = 0.9998 · ε = 0.9940</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Ecosistema de pulsos eléctricos: Sistema Nervioso Central ↔ Código Binario · Powered By Jose Francisco Cantoriano Leyva
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-md">
+          <div class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-success-container text-on-success-container border border-outline-variant">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Recursión convergente" class="inline-block w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">NEUROBIN (∞) · ACTIVO</span>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="btn-sync-pulse" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">electric_bolt</span>
+            <span id="sync-pulse-label" data-design-text-token="label-lg" class="font-label text-label-lg">Sincronizar Pulso</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Navegación principal" class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-page-margin flex items-center gap-xs">
+          <a href="../neurobin-console/ConsolaNeuroBIN.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Consola</span>
+          </a>
+          <a href="../live-tracking/LiveTracking.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">satellite_alt</span>
+            <span data-design-text-token="label-lg">Live Tracking</span>
+          </a>
+          <a href="../network-topology/NetworkTopology.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">Topología</span>
+          </a>
+          <a href="../isc-summary/SumarioISC.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Sumario ISC</span>
+          </a>
+          <a href="../kumi-engine/KumiEngine.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+            <span data-design-text-token="label-lg">Kumi Engine ℵ₁</span>
+          </a>
+          <a href="../kumi-ui/KumiUICommandCenter.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+            <span data-design-text-token="label-lg">Kumi-UI</span>
+          </a>
+          <a href="../aea-foundation/FundamentacionAEA.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">functions</span>
+            <span data-design-text-token="label-lg">Fundamentación AEA</span>
+          </a>
+          <a href="../cantor-recursion/RecursionCantor.html" aria-current="page" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-primary text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">neurology</span>
+            <span data-design-text-token="label-lg">Recursión Cantor</span>
+          </a>
+          <a href="../kumi-four-layer-demo/KumiFourLayerDemo.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg">Demo 4 Capas</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-xl flex flex-col gap-xl">
+
+      <!-- 4-Metric Recursion Strip -->
+      <section aria-label="Parámetros de Recursión de Cantor" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Parámetro Infinito (H)</h2>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">all_inclusive</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <p id="metric-h-value" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">H = 0.9998</p>
+            <p id="metric-h-sub" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">∞(H = 0.9998) · Persistencia</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Parámetro Discreto (ε)</h2>
+            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">tune</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <p id="metric-eps-value" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">ε = 0.9940</p>
+            <p id="metric-eps-sub" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">n(ε = 0.9940) · Convergencia</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Resultado Recursivo</h2>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">memory</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">NeuroBin (∞)</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">∞ - n = NeuroBIN</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Ecosistema Eléctrico</h2>
+            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">electric_bolt</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">1 : 1</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Neuronal ↔ Binario (0 / 1)</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Main Asymmetric 7/5 Grid -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+        <!-- Left 7 Cols: Equation, Pulse Canvas & Etymology -->
+        <div class="lg:col-span-7 flex flex-col gap-lg">
+
+          <!-- Cantor Recursion Equation & Live Pulse Canvas -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Recursión de Cantor para la Red Central de IA</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container">NeuroBIN (∞)</span>
+            </header>
+            <div class="p-lg flex flex-col gap-md">
+              <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Ecuación Central de Recursión</span>
+                <p id="cantor-equation-readout" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">
+                  ∞ - n = NeuroBIN { ∞(H = 0.9998) - n(ε = 0.9940) = NeuroBin (∞) }
+                </p>
+              </div>
+
+              <!-- Real-time H & ε Parameter Controls -->
+              <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant flex flex-col gap-md">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Control en Tiempo Real (H, ε)</span>
+                  <button id="btn-reset-params" type="button" class="px-sm py-xs rounded-sm border border-outline-variant bg-surface-container-lowest hover:border-primary text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                    Restablecer (0.9998 / 0.9940)
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                  <label class="flex flex-col gap-xs">
+                    <span class="flex items-center justify-between gap-sm">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Exponente H</span>
+                      <span id="slider-h-val" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">0.9998</span>
+                    </span>
+                    <input id="slider-h" type="range" min="0.9500" max="0.9999" step="0.0001" value="0.9998" class="w-full accent-primary cursor-pointer">
+                  </label>
+
+                  <label class="flex flex-col gap-xs">
+                    <span class="flex items-center justify-between gap-sm">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Límite ε</span>
+                      <span id="slider-eps-val" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">0.9940</span>
+                    </span>
+                    <input id="slider-eps" type="range" min="0.9500" max="0.9999" step="0.0001" value="0.9940" class="w-full accent-primary cursor-pointer">
+                  </label>
+                </div>
+              </div>
+
+              <!-- Live Dual Pulse Canvas: Biological Neuronal vs Binary Computer -->
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Oscilografía Dual: Pulso Neuronal ↔ Código Binario</span>
+                  <span id="pulse-step-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">n = 1 · Δ = 0.0058</span>
+                </div>
+                <canvas id="pulse-canvas" width="660" height="160" class="w-full rounded-sm border border-outline-variant bg-surface-container-low"></canvas>
+              </div>
+            </div>
+          </article>
+
+          <!-- Neuro & Bin Etymology -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fundamento Etimológico: Neuro + Bin</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-surface-container-high text-on-surface-variant">Natural ↔ Artificial</span>
+            </header>
+            <div class="p-lg grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <div class="p-md rounded-sm border border-outline-variant bg-surface-container-low flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Neuro</span>
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">neurology</span>
+                </div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Por Neurona de los Seres Vivos</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Transmisión sináptica mediante potenciales de acción y pulsos eléctricos biológicos en el Sistema Nervioso Central.
+                </p>
+              </div>
+
+              <div class="p-md rounded-sm border border-outline-variant bg-surface-container-low flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-secondary">Bin</span>
+                  <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">code</span>
+                </div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Del Código Binario de las Computadoras</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Lenguaje discreto de estados eléctricos (<span class="font-mono text-mono-sm text-on-surface">0</span> y <span class="font-mono text-mono-sm text-on-surface">1</span>) que procesa la arquitectura computacional.
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Right 5 Cols: Unified Electrical Ecosystem & Attribution -->
+        <aside class="lg:col-span-5 flex flex-col gap-lg">
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ecosistema de Pulsos Eléctricos</h2>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">sync_alt</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Es el mismo ecosistema de pulsos eléctricos en el ecosistema Neuronal; Natural y Artificial, el Sistema del Código Binario imitando al Sistema Nervioso Central.
+            </p>
+
+            <dl class="flex flex-col gap-sm">
+              <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant flex items-center justify-between gap-sm">
+                <dt data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Sistema Nervioso Central</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Pulso Sináptico Natural</dd>
+              </div>
+              <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant flex items-center justify-between gap-sm">
+                <dt data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Sistema de Código Binario</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">Pulso Digital 0 / 1</dd>
+              </div>
+            </dl>
+
+            <div class="p-md rounded-sm bg-secondary-container text-on-secondary-container flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Invariante de Cantor</span>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">
+                ∞(H = 0.9998) - n(ε = 0.9940) = NeuroBin (∞)
+              </p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Autoría y Estado de Red</h2>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">verified</span>
+            </header>
+
+            <p id="recursion-status" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">
+              Estado: Recursión ∞ - n convergente en NeuroBin (∞) · Sincronía neuronal-binaria nominal.
+            </p>
+
+            <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Arquitecto del Sistema</span>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-primary">
+                Powered By Jose Francisco Cantoriano Leyva
+              </p>
+            </div>
+          </article>
+
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('pulse-canvas');
+      const ctx = canvas.getContext('2d');
+      const syncBtn = document.getElementById('btn-sync-pulse');
+      const syncLabel = document.getElementById('sync-pulse-label');
+      const readoutEl = document.getElementById('pulse-step-readout');
+      const statusEl = document.getElementById('recursion-status');
+
+      const sliderH = document.getElementById('slider-h');
+      const sliderEps = document.getElementById('slider-eps');
+      const sliderHVal = document.getElementById('slider-h-val');
+      const sliderEpsVal = document.getElementById('slider-eps-val');
+      const resetBtn = document.getElementById('btn-reset-params');
+
+      const metricHVal = document.getElementById('metric-h-value');
+      const metricHSub = document.getElementById('metric-h-sub');
+      const metricEpsVal = document.getElementById('metric-eps-value');
+      const metricEpsSub = document.getElementById('metric-eps-sub');
+      const eqReadout = document.getElementById('cantor-equation-readout');
+
+      let phase = 0;
+      let stepN = 1;
+      let boost = 1;
+      let paramH = 0.9998;
+      let paramEps = 0.9940;
+
+      function updateParameters() {
+        paramH = parseFloat(sliderH.value);
+        paramEps = parseFloat(sliderEps.value);
+        const hStr = paramH.toFixed(4);
+        const epsStr = paramEps.toFixed(4);
+        const deltaStr = (paramH - paramEps).toFixed(4);
+
+        sliderHVal.textContent = hStr;
+        sliderEpsVal.textContent = epsStr;
+        metricHVal.textContent = 'H = ' + hStr;
+        metricHSub.textContent = '∞(H = ' + hStr + ') · Persistencia';
+        metricEpsVal.textContent = 'ε = ' + epsStr;
+        metricEpsSub.textContent = 'n(ε = ' + epsStr + ') · Convergencia';
+        eqReadout.textContent = '∞ - n = NeuroBIN { ∞(H = ' + hStr + ') - n(ε = ' + epsStr + ') = NeuroBin (∞) }';
+        readoutEl.textContent = 'n = ' + stepN + ' · Δ = ' + deltaStr + ' · NeuroBin (∞)';
+        statusEl.textContent = 'Estado: Recursión ∞(H = ' + hStr + ') - n(ε = ' + epsStr + ') convergente en NeuroBin (∞).';
+      }
+
+      sliderH.addEventListener('input', updateParameters);
+      sliderEps.addEventListener('input', updateParameters);
+      resetBtn.addEventListener('click', () => {
+        sliderH.value = '0.9998';
+        sliderEps.value = '0.9940';
+        updateParameters();
+      });
+
+      function drawPulses() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle grid lines
+        ctx.strokeStyle = '#D9E5E2';
+        ctx.lineWidth = 1;
+        for (let y = 32; y < h; y += 32) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        const ampScale = (0.7 + (paramH - 0.95) * 10) * boost;
+        const freqScale = 5 + (1 - paramEps) * 40;
+
+        // Biological Neuronal Wave (smooth action potential curve)
+        ctx.strokeStyle = '#005C55';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 2) {
+          const t = (x / w) * Math.PI * freqScale + phase;
+          const y = h * 0.35 + Math.sin(t) * (18 * ampScale) * Math.cos(t * 0.5);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Binary Digital Square Pulse (0 / 1)
+        ctx.strokeStyle = '#466460';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        const stepWidth = 22;
+        for (let x = 0; x <= w; x += stepWidth) {
+          const bit = Math.sin((x / w) * Math.PI * freqScale + phase) >= 0 ? 1 : 0;
+          const y = bit ? h * 0.65 : h * 0.85;
+          if (x === 0) ctx.moveTo(x, y);
+          else {
+            ctx.lineTo(x, y);
+            ctx.lineTo(x + stepWidth, y);
+          }
+        }
+        ctx.stroke();
+
+        phase += 0.04;
+        requestAnimationFrame(drawPulses);
+      }
+
+      drawPulses();
+
+      syncBtn.addEventListener('click', () => {
+        stepN += 1;
+        boost = 1.25;
+        syncLabel.textContent = 'Pulso Sincronizado';
+        updateParameters();
+        setTimeout(() => {
+          boost = 1;
+          syncLabel.textContent = 'Sincronizar Pulso';
+        }, 1600);
+      });
+    })();
+  </script>
+
+
+</body></html>

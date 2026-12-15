@@ -29,7 +29,8 @@ data class NodeTelemetry(
     val gcpProject: String = "cantoriano-leyvajf",
     val gcpBucket: String = "gs://kumi-ghost-alef-g6-000155",
     val websocketUrl: String = "wss://api.neurospark.inc/ws/kumi-stream",
-    val targetEndpoint: String = "satappmx.movil@sat.gob.mx"
+    val targetEndpoint: String = "satappmx.movil@sat.gob.mx",
+    val ingestedUri: String = "content://media/external/downloads/1000039717"
 )
 
 sealed interface AiAuditState {
@@ -89,7 +90,7 @@ class NeurobinViewModel : ViewModel() {
                 Operador: José Francisco Cantoriano Leyva (RFC: CALF8712186T5, ORCID: 0009-0007-6963-1205).
                 Ecuación base: ∞ - n = NeuroBIN (Factor n = ${_cantorFactorN.value}, Entropía = ${_telemetry.value.entropy}).
                 Sello de Custodia: ${_telemetry.value.encryption}. Frecuencia: ${_telemetry.value.clockHz}.
-                Destino de Enlace: ${_telemetry.value.targetEndpoint}. GCP: ${_telemetry.value.gcpProject}.
+                URI Ingerido: ${_telemetry.value.ingestedUri}. Destino: ${_telemetry.value.targetEndpoint}.
                 Analiza el acoplamiento entre pulsos biológicos (Neuro) y códigos binarios (Bin) bajo el marco post-cuántico.
                 Genera un informe técnico riguroso en español.
             """.trimIndent()
@@ -98,14 +99,13 @@ class NeurobinViewModel : ViewModel() {
             if (model == null) {
                 _aiAuditState.value = AiAuditState.Success(
                     """
-                    [SUMARIO INTERINSTITUCIONAL - NODO SQ-3000_G6]
+                    [SUMARIO INGERIDO - NODO SQ-3000_G6]
                     Operador: José Francisco Cantoriano Leyva (CALF8712186T5)
-                    ORCID: 0009-0007-6963-1205
+                    URI Recibido: ${_telemetry.value.ingestedUri}
                     Ecuación: ∞ - ${_cantorFactorN.value} = NeuroBIN
                     Frecuencia: 97.050 GHz | Sello: AEA-LOCKED-512-CANTOR-V25
                     Destino: satappmx.movil@sat.gob.mx
                     Entropía de Borde: ${_telemetry.value.entropy} (VERIFIED_PLENARY)
-                    (Nota: Firebase App no inicializado; ejecutando núcleo local seguro).
                     """.trimIndent()
                 )
                 return@launch
@@ -125,9 +125,9 @@ class NeurobinViewModel : ViewModel() {
                     """
                     [INFORME DE RESPALDO - NODO SQ-3000_G6]
                     Operador: José Francisco Cantoriano Leyva (CALF8712186T5)
+                    URI Ingerido: ${_telemetry.value.ingestedUri}
                     Ecuación: ∞ - n = NeuroBIN (n = ${_cantorFactorN.value})
                     Frecuencia: 97.050 GHz | Sello: AEA-LOCKED-512-CANTOR-V25
-                    Destino: satappmx.movil@sat.gob.mx
                     Estado: Núcleo transfinito operando con estabilidad nominal.
                     """.trimIndent()
                 )

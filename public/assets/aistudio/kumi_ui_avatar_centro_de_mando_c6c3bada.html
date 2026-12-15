@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kumi-UI Avatar &amp; Centro de Mando — NeuroBIN ALEPH-Σ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6F8F2',
+        'on-secondary-container': '#173532',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#552007',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'success': '#005C55',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F8F2',
+        'on-success-container': '#003733',
+        'background': '#F7FAF8',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-dim': '#D7DBD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'surface-container-highest': '#E0E3E1',
+        'on-surface': '#181C1C',
+        'surface-variant': '#D9E5E2',
+        'on-surface-variant': '#3E4947',
+        'outline': '#56615F',
+        'outline-variant': '#BDC9C6',
+        'inverse-surface': '#2D3130',
+        'inverse-on-surface': '#EEF1F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Identity & Shared Navigation Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-page-margin py-md flex flex-wrap items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">smart_toy</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Kumi-UI &amp; Centro de Mando</h1>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant">Recursión de Cantor</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container">SQ-3000_G6 · ℵ₁</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Operador: JOSÉ FRANCISCO CANTORIANO LEYVA (<span class="font-mono text-mono-sm">CALF8712186T5</span>)
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-md">
+          <div class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-success-container text-on-success-container border border-outline-variant">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Avatar sincronizado" class="inline-block w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+            <span id="avatar-status-pill" data-design-text-token="label-sm" class="font-label text-label-sm">AVATAR VINCULADO · VERIFIED_STABLE</span>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="btn-sync-avatar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">record_voice_over</span>
+            <span id="sync-avatar-label" data-design-text-token="label-lg" class="font-label text-label-lg">Emitir pulso de mando</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Navegación principal" class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-page-margin flex items-center gap-xs">
+          <a href="../neurobin-console/ConsolaNeuroBIN.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Consola</span>
+          </a>
+          <a href="../live-tracking/LiveTracking.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">satellite_alt</span>
+            <span data-design-text-token="label-lg">Live Tracking</span>
+          </a>
+          <a href="../network-topology/NetworkTopology.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">Topología</span>
+          </a>
+          <a href="../isc-summary/SumarioISC.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Sumario ISC</span>
+          </a>
+          <a href="../kumi-engine/KumiEngine.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+            <span data-design-text-token="label-lg">Kumi Engine ℵ₁</span>
+          </a>
+          <a href="../kumi-ui/KumiUICommandCenter.html" aria-current="page" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-primary text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+            <span data-design-text-token="label-lg">Kumi-UI</span>
+          </a>
+          <a href="../aea-foundation/FundamentacionAEA.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">functions</span>
+            <span data-design-text-token="label-lg">Fundamentación AEA</span>
+          </a>
+          <a href="../cantor-recursion/RecursionCantor.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">neurology</span>
+            <span data-design-text-token="label-lg">Recursión Cantor</span>
+          </a>
+          <a href="../kumi-four-layer-demo/KumiFourLayerDemo.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg">Demo 4 Capas</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Split: Kumi-UI Avatar Presence (5 cols) & Command Center Actions/Logs (7 cols) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+      <!-- Left 5 Cols: Kumi-UI Avatar Core & Cantor Recursion State -->
+      <section aria-label="Avatar kumi-ui" class="lg:col-span-5 flex flex-col gap-lg">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Avatar kumi-ui (Centro de Mando)</h2>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-sm py-xs rounded-sm bg-success-container text-on-success-container">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">EN LÍNEA</span>
+            </span>
+          </header>
+
+          <div class="p-xl flex flex-col items-center text-center gap-lg bg-surface-container-lowest">
+            <!-- Geometric Cantor Avatar Emblem (SVG) -->
+            <div class="w-40 h-40 rounded-full bg-secondary-container border-2 border-primary flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-32 h-32" aria-label="Emblema del avatar kumi-ui">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#005C55" stroke-width="2" stroke-dasharray="6 4"></circle>
+                <circle cx="60" cy="60" r="36" fill="#005C55"></circle>
+                <text x="60" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Red Hat Text, sans-serif" font-size="26" font-weight="700">ℵ₁</text>
+              </svg>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">kumi-ui · Operador Sincronizado</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-prose">
+                Vinculado al Centro de Mando bajo parámetros de Recursión de Cantor e infraestructura Kumi Engine ℵ₁.
+              </p>
+            </div>
+
+            <dl class="w-full grid grid-cols-2 gap-md text-left border-t border-outline-variant pt-lg">
+              <div class="flex flex-col gap-xs">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Frecuencia UHDF</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">97.50 GHz</dd>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Latencia GNSS</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">0.048 ms</dd>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Atestación</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">TPM 2.0 (CPH2669)</dd>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Sello Integridad</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">0x97050TGM-V26</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      </section>
+
+      <!-- Right 7 Cols: Command Center Controls & Live Directives -->
+      <section aria-label="Panel del Centro de Mando" class="lg:col-span-7 flex flex-col gap-lg">
+
+        <!-- Quick Command Directives -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+          <header class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Comandos directos del Centro de Mando</h2>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">terminal</span>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <button type="button" data-cmd="Sincronizar Planos Trasfinitos (ℵ₀ → 2^ℵ₁)" class="cmd-btn p-md rounded-sm border border-outline-variant bg-surface-container-low hover:bg-surface-container text-left flex items-center justify-between gap-sm transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Salto de cardinalidad AEA</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">ML-KEM-1024_Σ</span>
+              </div>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <button type="button" data-cmd="Verificar Atestación TPM 2.0 en OPPO CPH2669" class="cmd-btn p-md rounded-sm border border-outline-variant bg-surface-container-low hover:bg-surface-container text-left flex items-center justify-between gap-sm transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Atestar OPPO CPH2669</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">TPM 2.0 · MX-SQ-3000</span>
+              </div>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">verified_user</span>
+            </button>
+
+            <button type="button" data-cmd="Sincronizar Bucket gs://kumi-ghost-alef-g6-000155" class="cmd-btn p-md rounded-sm border border-outline-variant bg-surface-container-low hover:bg-surface-container text-left flex items-center justify-between gap-sm transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Respaldar Bucket GCP</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">kumi-ghost-alef-g6</span>
+              </div>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">cloud_upload</span>
+            </button>
+
+            <button type="button" data-cmd="Activar Defensa Autónoma kumi-aleph-engine@1.0.0" class="cmd-btn p-md rounded-sm border border-outline-variant bg-surface-container-low hover:bg-surface-container text-left flex items-center justify-between gap-sm transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Módulo Defensivo PQC</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">v1.0.0-ukraine-defense</span>
+              </div>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">shield</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Command Execution Log -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bitácora de órdenes kumi-ui</h2>
+            <span id="cmd-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">3</span>
+            </span>
+          </header>
+
+          <ul id="cmd-log-list" class="divide-y divide-outline-variant">
+            <li class="px-lg py-md flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-success-container text-on-success-container">VERIFIED_STABLE</span>
+                <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-12-15T06:55:00Z</time>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Avatar kumi-ui y Centro de Mando vinculados bajo Recursión de Cantor.</p>
+            </li>
+            <li class="px-lg py-md flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container">GNSS-SYNC</span>
+                <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-12-15T06:52:10Z</time>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Sincronización GNSS-UNICORE-UC9810 confirmada a 0.048 ms.</p>
+            </li>
+            <li class="px-lg py-md flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-surface-container-high text-on-surface-variant">INTEGRITY</span>
+                <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-12-15T06:50:00Z</time>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Doble Hash BLAKE3 / SHA3-512 sellado: 0x97050TGM-CALF-871218-V26.</p>
+            </li>
+          </ul>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const logList = document.getElementById('cmd-log-list');
+      const countBadge = document.getElementById('cmd-count').querySelector('span');
+      const syncBtn = document.getElementById('btn-sync-avatar');
+      const syncLabel = document.getElementById('sync-avatar-label');
+
+      function pushCommandLog(tag, text) {
+        const li = document.createElement('li');
+        li.className = 'px-lg py-md flex flex-col gap-xs';
+        li.innerHTML = `
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-success-container text-on-success-container">${tag}</span>
+            <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${new Date().toISOString().replace(/\.\d+Z$/, 'Z')}</time>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">${text}</p>
+        `;
+        logList.prepend(li);
+        countBadge.textContent = String(logList.children.length);
+      }
+
+      document.querySelectorAll('.cmd-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pushCommandLog('EJECUTADO', btn.dataset.cmd);
+        });
+      });
+
+      syncBtn.addEventListener('click', () => {
+        syncLabel.textContent = 'Pulso emitido';
+        pushCommandLog('PULSO 97.50 GHz', 'Pulso de mando emitido desde kumi-ui hacia nodo SQ-3000_G6.');
+        setTimeout(() => {
+          syncLabel.textContent = 'Emitir pulso de mando';
+        }, 1600);
+      });
+    })();
+  </script>
+
+
+</body></html>

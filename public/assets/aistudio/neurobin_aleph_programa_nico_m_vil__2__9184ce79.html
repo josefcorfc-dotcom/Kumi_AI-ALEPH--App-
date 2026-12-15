@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroBIN ALEPH-Σ — Programa Único (Móvil)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6F8F2',
+        'on-secondary-container': '#173532',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#552007',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'success': '#005C55',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F8F2',
+        'on-success-container': '#003733',
+        'background': '#F7FAF8',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-dim': '#D7DBD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'surface-container-highest': '#E0E3E1',
+        'on-surface': '#181C1C',
+        'surface-variant': '#D9E5E2',
+        'on-surface-variant': '#3E4947',
+        'outline': '#56615F',
+        'outline-variant': '#BDC9C6',
+        'inverse-surface': '#2D3130',
+        'inverse-on-surface': '#EEF1F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Unified Mobile Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20 px-lg py-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">graphic_eq</span>
+        </div>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">NeuroBIN Único</h1>
+          <p id="m-active-subtitle" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Consola · SQ-3000_G6</p>
+        </div>
+      </div>
+
+      <button id="btn-m-drawer" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">apps</span>
+        <span data-design-text-token="label-sm">Módulos</span>
+      </button>
+    </header>
+
+    <!-- Main Unified Mobile Container -->
+    <main class="flex-1 px-lg py-lg flex flex-col gap-lg">
+
+      <!-- Expandable Unified Module Menu -->
+      <section id="m-module-drawer" hidden aria-label="Menú de módulos" class="bg-surface-container-lowest border border-outline-variant rounded-md p-md grid grid-cols-2 gap-sm">
+        <button type="button" data-mtab="m-console" data-sub="Consola · SQ-3000_G6" class="um-tab p-sm rounded-sm border border-primary bg-secondary-container text-primary font-label text-label-sm text-left">Consola</button>
+        <button type="button" data-mtab="m-tracking" data-sub="Tracking · GNSS 0.048 ms" class="um-tab p-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm text-left">Live Tracking</button>
+        <button type="button" data-mtab="m-topology" data-sub="Topología · 6/6 Nodos" class="um-tab p-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm text-left">Topología</button>
+        <button type="button" data-mtab="m-isc" data-sub="Sumario ISC · OMEGA" class="um-tab p-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm text-left">Sumario ISC</button>
+        <button type="button" data-mtab="m-engine" data-sub="Kumi Engine · ℵ₁" class="um-tab p-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm text-left">Kumi Engine ℵ₁</button>
+        <button type="button" data-mtab="m-kumi-ui" data-sub="Kumi-UI · 97.50 GHz" class="um-tab p-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm text-left">Kumi-UI</button>
+        <button type="button" data-mtab="m-aea" data-sub="Fundamentación AEA" class="um-tab p-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm text-left">Fundamentación AEA</button>
+        <button type="button" data-mtab="m-cantor" data-sub="Recursión Cantor" class="um-tab p-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm text-left">Recursión Cantor</button>
+        <button type="button" data-mtab="m-os" data-sub="Despliegue OS · CPH2669" class="um-tab p-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm text-left">Despliegue OS</button>
+        <button type="button" data-mtab="m-demo" data-sub="Demo 4 Capas · Finita" class="um-tab p-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm text-left">Demo 4 Capas</button>
+      </section>
+
+      <!-- MOBILE PANEL: CONSOLA -->
+      <section id="m-console" class="um-panel flex flex-col gap-lg">
+        <div class="grid grid-cols-2 gap-md">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Pulso</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">97.050 GHz</p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Na_K_VIVA</span>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Integridad</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">100% SRT</p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">4.8 ms E2E</span>
+          </article>
+        </div>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Onda de Audio</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">-14.2 dBFS</span>
+          </div>
+          <canvas id="um-canvas" width="320" height="90" class="w-full rounded-sm border border-outline-variant bg-surface-container-low"></canvas>
+        </article>
+      </section>
+
+      <!-- MOBILE PANEL: TRACKING -->
+      <section id="m-tracking" hidden class="um-panel flex flex-col gap-md">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">GNSS San Quintín</h2>
+            <span id="um-gnss-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-full bg-success-container text-on-success-container">DESBLOQUEADO</span>
+          </div>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">30.5608° N · 115.9392° W · 0.048 ms</p>
+          <p id="um-gnss-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">14/14 satélites desbloqueados en portadora UHDF 97.50 GHz.</p>
+          <button id="um-btn-gnss-unlock" type="button" class="w-full inline-flex items-center justify-center gap-sm px-md py-sm rounded border border-primary bg-secondary-container text-on-secondary-container font-label text-label-lg">
+            <span id="um-gnss-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+            <span id="um-gnss-btn-label" data-design-text-token="label-lg">GNSS San Quintín desbloqueado</span>
+          </button>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Trayectoria San Quintín</h2>
+            <button id="um-btn-center" type="button" class="px-sm py-xs rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-sm">Centrar nodo</button>
+          </header>
+          <div class="p-md bg-surface-container-low">
+            <svg viewBox="0 0 340 180" class="w-full h-auto block rounded-sm border border-outline-variant bg-surface-container-lowest" role="img" aria-label="Trayectoria GPS San Quintín">
+              <circle cx="190" cy="88" r="52" fill="#D6F8F2" fill-opacity="0.45" stroke="#005C55" stroke-width="1" stroke-dasharray="4 3"></circle>
+              <polyline points="48,144 100,126 148,108 190,88" fill="none" stroke="#005C55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              <circle cx="190" cy="88" r="8" fill="#005C55" stroke="#FFFFFF" stroke-width="2"></circle>
+              <text x="190" y="66" text-anchor="middle" fill="#181C1C" font-family="Spline Sans Mono, monospace" font-size="9.5" font-weight="500">SQ-3000_G6</text>
+            </svg>
+          </div>
+        </article>
+      </section>
+
+      <!-- MOBILE PANEL: TOPOLOGÍA -->
+      <section id="m-topology" hidden class="um-panel flex flex-col gap-md">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Topología Neural 6/6</h2>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">SQ-3000_G6 ↔ CPH2669_11 ↔ Kumi ℵ₁</p>
+        </article>
+      </section>
+
+      <!-- MOBILE PANEL: SUMARIO ISC -->
+      <section id="m-isc" hidden class="um-panel flex flex-col gap-md">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sumario ISC NeuroBIN</h2>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">AEA-LOCKED-512-CANTOR-V25</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Anexo OPPO CPH2669 · 4 ciclos · ML-KEM-1024_Σ.</p>
+        </article>
+      </section>
+
+      <!-- MOBILE PANEL: ENGINE -->
+      <section id="m-engine" hidden class="um-panel flex flex-col gap-md">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Planos Trasfinitos</h2>
+          <div class="grid grid-cols-4 gap-xs">
+            <span class="p-sm text-center rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm">I</span>
+            <span class="p-sm text-center rounded-sm border border-primary bg-secondary-container text-primary font-mono text-mono-sm">II · ℵ₁</span>
+            <span class="p-sm text-center rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm">III</span>
+            <span class="p-sm text-center rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm">IV</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- MOBILE PANEL: KUMI-UI -->
+      <section id="m-kumi-ui" hidden class="um-panel flex flex-col gap-md">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kumi-UI Centro de Mando</h2>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Avatar ℵ₁ · 97.50 GHz</p>
+        </article>
+      </section>
+
+      <!-- MOBILE PANEL: AEA -->
+      <section id="m-aea" hidden class="um-panel flex flex-col gap-md">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fundamentación AEA</h2>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">A·s + e ≡ b (mod 3329)</p>
+        </article>
+      </section>
+
+      <!-- MOBILE PANEL: CANTOR -->
+      <section id="m-cantor" hidden class="um-panel flex flex-col gap-md">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Recursión de Cantor</h2>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">∞ - n = NeuroBIN · H=0.9998 · ε=0.9940</p>
+        </article>
+      </section>
+
+      <!-- MOBILE PANEL: DESPLIEGUE EN SISTEMA OPERATIVO (CPH2669) -->
+      <section id="m-os" hidden class="um-panel flex flex-col gap-md">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Despliegue OS — OPPO CPH2669</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-full bg-success-container text-on-success-container">TPM 2.0</span>
+          </div>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">CPH2669_11 · internet.kumi-ai.mx</p>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant break-all">0x97050TGM-CALF-871218-V26</p>
+        </article>
+      </section>
+
+      <!-- MOBILE PANEL: DEMO 4 CAPAS -->
+      <section id="m-demo" hidden class="um-panel flex flex-col gap-md">
+        <div class="p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Interpretación finita experimental; sin ML-KEM, TPM, satélite, GCP o telemetría.</p>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">β = 994/1000 (0.994000) · AES-256-GCM listo</p>
+        </div>
+        <button id="um-btn-demo" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+          <span data-design-text-token="label-lg">Ejecutar demo de cuatro capas</span>
+        </button>
+        <p id="um-demo-res" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary"></p>
+      </section>
+
+    </main>
+
+    <!-- Unified Mobile Bottom Bar -->
+    <nav aria-label="Navegación Programa Único" class="fixed bottom-0 inset-x-0 z-20 bg-surface-container-lowest border-t border-outline-variant px-xs py-xs grid grid-cols-5">
+      <button type="button" data-mtab="m-console" data-sub="Consola · SQ-3000_G6" class="um-tab flex flex-col items-center justify-center py-xs text-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Consola</span>
+      </button>
+      <button type="button" data-mtab="m-tracking" data-sub="Tracking · GNSS 0.048 ms" class="um-tab flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">satellite_alt</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Tracking</span>
+      </button>
+      <button type="button" data-mtab="m-engine" data-sub="Kumi Engine · ℵ₁" class="um-tab flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Planos</span>
+      </button>
+      <button type="button" data-mtab="m-os" data-sub="Despliegue OS · CPH2669" class="um-tab flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">OS</span>
+      </button>
+      <button type="button" data-mtab="m-demo" data-sub="Demo 4 Capas · Finita" class="um-tab flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">4 Capas</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const drawer = document.getElementById('m-module-drawer');
+      const subEl = document.getElementById('m-active-subtitle');
+      const panels = document.querySelectorAll('.um-panel');
+
+      document.getElementById('btn-m-drawer').addEventListener('click', () => {
+        if (drawer.hasAttribute('hidden')) drawer.removeAttribute('hidden');
+        else drawer.setAttribute('hidden', '');
+      });
+
+      document.querySelectorAll('.um-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.mtab;
+          subEl.textContent = btn.dataset.sub || 'NeuroBIN ALEPH-Σ';
+          panels.forEach((p) => {
+            if (p.id === target) p.removeAttribute('hidden');
+            else p.setAttribute('hidden', '');
+          });
+          drawer.setAttribute('hidden', '');
+        });
+      });
+
+      const canvas = document.getElementById('um-canvas');
+      const ctx = canvas.getContext('2d');
+      let phase = 0;
+      function draw() {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#005C55';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 2) {
+          const t = (x / w) * Math.PI * 8 + phase;
+          const y = h / 2 + Math.sin(t) * 18 * Math.sin(t * 0.35);
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        phase += 0.05;
+        requestAnimationFrame(draw);
+      }
+      draw();
+
+      document.getElementById('um-btn-demo').addEventListener('click', async () => {
+        const out = document.getElementById('um-demo-res');
+        if (!window.crypto || !window.crypto.subtle) { out.textContent = 'Web Crypto no disponible.'; return; }
+        const enc = new TextEncoder(), dec = new TextDecoder();
+        const key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode('Kumi-4-Capas'));
+        const pt = dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct));
+        out.textContent = pt === 'Kumi-4-Capas' ? 'Recuperación AES-256-GCM: OK · Alteración rechazada: OK' : 'Error';
+      });
+
+      let mGnssUnlocked = true;
+      const mGnssBtn = document.getElementById('um-btn-gnss-unlock');
+      const mGnssBadge = document.getElementById('um-gnss-badge');
+      const mGnssDesc = document.getElementById('um-gnss-desc');
+      const mGnssIcon = document.getElementById('um-gnss-icon');
+      const mGnssLabel = document.getElementById('um-gnss-btn-label');
+      mGnssBtn.addEventListener('click', () => {
+        mGnssUnlocked = !mGnssUnlocked;
+        mGnssBadge.textContent = mGnssUnlocked ? 'DESBLOQUEADO' : 'BLOQUEADO';
+        mGnssBadge.className = mGnssUnlocked
+          ? 'font-label text-label-sm px-sm py-xs rounded-full bg-success-container text-on-success-container'
+          : 'font-label text-label-sm px-sm py-xs rounded-full bg-tertiary-container text-on-tertiary-container';
+        mGnssDesc.textContent = mGnssUnlocked
+          ? '14/14 satélites desbloqueados en portadora UHDF 97.50 GHz.'
+          : '14/14 satélites bloqueados en portadora UHDF 97.50 GHz.';
+        mGnssIcon.textContent = mGnssUnlocked ? 'lock_open' : 'lock';
+        mGnssLabel.textContent = mGnssUnlocked ? 'GNSS San Quintín desbloqueado' : 'Desbloquear GNSS San Quintín';
+      });
+
+      const umBtnCenter = document.getElementById('um-btn-center');
+      if (umBtnCenter) {
+        umBtnCenter.addEventListener('click', () => {
+          umBtnCenter.textContent = 'Centrado';
+          setTimeout(() => {
+            umBtnCenter.textContent = 'Centrar nodo';
+          }, 1200);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

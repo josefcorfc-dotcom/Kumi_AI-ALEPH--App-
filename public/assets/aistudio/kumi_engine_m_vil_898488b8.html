@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kumi Engine ℵ₁ (Móvil) — Cuatro Planos Trasfinitos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6F8F2',
+        'on-secondary-container': '#173532',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#552007',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'success': '#005C55',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F8F2',
+        'on-success-container': '#003733',
+        'background': '#F7FAF8',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-dim': '#D7DBD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'surface-container-highest': '#E0E3E1',
+        'on-surface': '#181C1C',
+        'surface-variant': '#D9E5E2',
+        'on-surface-variant': '#3E4947',
+        'outline': '#56615F',
+        'outline-variant': '#BDC9C6',
+        'inverse-surface': '#2D3130',
+        'inverse-on-surface': '#EEF1F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Contextual Top Bar -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20 px-lg py-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <a href="../android-cph2669/AndroidCPH2669.html" aria-label="Volver a CPH2669" class="w-9 h-9 rounded-md border border-outline-variant bg-surface-container-low text-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kumi Engine ℵ₁</h1>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Cuatro Planos Trasfinitos</p>
+        </div>
+      </div>
+
+      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container shrink-0">
+        <span class="inline-block w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">AEA OK</span>
+      </span>
+    </header>
+
+    <!-- Mobile Content -->
+    <main class="flex-1 px-lg py-lg flex flex-col gap-lg">
+
+      <!-- 2x2 Engine Parameter Grid -->
+      <section aria-label="Parámetros Kumi Engine" class="grid grid-cols-2 gap-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col justify-between gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Cifrado PQC</span>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">ML-KEM-1024_Σ</p>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">+ AES-256-GCM</span>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col justify-between gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Latencia GNSS</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">0.048 ms</p>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">UHDF 97.50 GHz</span>
+        </article>
+      </section>
+
+      <!-- Interactive 4 Transfinite Cartesian Planes -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+        <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Planos Cartesianos</h2>
+          <span id="m-engine-plane-tag" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">II · ℵ₁</span>
+        </header>
+        <div class="p-lg flex flex-col gap-md">
+          <div class="grid grid-cols-4 gap-xs">
+            <button type="button" data-plane="I" class="m-eng-plane px-xs py-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface-variant font-mono text-mono-sm">I · ℵ₀</button>
+            <button type="button" data-plane="II" class="m-eng-plane px-xs py-sm rounded-sm border border-primary bg-secondary-container text-on-secondary-container font-mono text-mono-sm">II · ℵ₁</button>
+            <button type="button" data-plane="III" class="m-eng-plane px-xs py-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface-variant font-mono text-mono-sm">III · 2^ℵ₁</button>
+            <button type="button" data-plane="IV" class="m-eng-plane px-xs py-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface-variant font-mono text-mono-sm">IV · Sup</button>
+          </div>
+
+          <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+            <h3 id="m-engine-plane-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Plano del Continuo (II)</h3>
+            <p id="m-engine-plane-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Encriptación de flujo de datos y señales analógicas con probabilidad de colisión infinitesimal.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- GCP Infrastructure & Custody -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Infraestructura GCP</h2>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">
+          Proyecto: <strong class="text-on-surface font-medium">cantoriano-leyvajf</strong>
+        </p>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary break-all">
+          gs://kumi-ghost-alef-g6-000155
+        </p>
+      </article>
+
+    </main>
+
+    <!-- Android Bottom Navigation Bar -->
+    <nav aria-label="Navegación Android" class="fixed bottom-0 inset-x-0 z-20 bg-surface-container-lowest border-t border-outline-variant px-xs py-xs grid grid-cols-6">
+      <a href="../neurobin-console-mobile/ConsolaNeuroBINMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Consola</span>
+      </a>
+      <a href="../live-tracking-mobile/LiveTrackingMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">satellite_alt</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Rastreo</span>
+      </a>
+      <a href="../kumi-engine-mobile/KumiEngineMobile.html" aria-current="page" class="flex flex-col items-center justify-center py-xs text-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Planos</span>
+      </a>
+      <a href="../kumi-ui-mobile/KumiUIMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Kumi-UI</span>
+      </a>
+      <a href="../kumi-four-layer-demo-mobile/KumiFourLayerDemoMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">4 Capas</span>
+      </a>
+      <a href="../android-cph2669/AndroidCPH2669.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">CPH2669</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const planes = {
+        I: { tag: 'I · ℵ₀', title: 'Plano de lo Denumerable (I)', desc: 'Gestión de índices, metadatos y claves públicas mediante ordenamiento estándar y verificación secuencial.' },
+        II: { tag: 'II · ℵ₁', title: 'Plano del Continuo (II)', desc: 'Encriptación de flujo de datos y señales analógicas con probabilidad de colisión infinitesimal.' },
+        III: { tag: 'III · 2^ℵ₁', title: 'Plano de las Partes (III)', desc: 'Configuraciones de red y estados aleatorios; clave como función de selección sobre conjunto de potencia.' },
+        IV: { tag: 'IV · Sup.', title: 'Cardinales Superiores (IV)', desc: 'Entropía pura y seguridad cuántica mediante ruido blanco matemático y función de colapso privada.' }
+      };
+      const tag = document.getElementById('m-engine-plane-tag');
+      const title = document.getElementById('m-engine-plane-title');
+      const desc = document.getElementById('m-engine-plane-desc');
+      const btns = document.querySelectorAll('.m-eng-plane');
+
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          const p = planes[b.dataset.plane];
+          if (!p) return;
+          tag.textContent = p.tag;
+          title.textContent = p.title;
+          desc.textContent = p.desc;
+          btns.forEach((x) => {
+            const active = x === b;
+            x.className = active
+              ? 'm-eng-plane px-xs py-sm rounded-sm border border-primary bg-secondary-container text-on-secondary-container font-mono text-mono-sm'
+              : 'm-eng-plane px-xs py-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface-variant font-mono text-mono-sm';
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kumi — Demo de cuatro capas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6F8F2',
+        'on-secondary-container': '#173532',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#552007',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'success': '#005C55',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F8F2',
+        'on-success-container': '#003733',
+        'background': '#F7FAF8',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-dim': '#D7DBD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'surface-container-highest': '#E0E3E1',
+        'on-surface': '#181C1C',
+        'surface-variant': '#D9E5E2',
+        'on-surface-variant': '#3E4947',
+        'outline': '#56615F',
+        'outline-variant': '#BDC9C6',
+        'inverse-surface': '#2D3130',
+        'inverse-on-surface': '#EEF1F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-page-margin py-md flex flex-wrap items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="../neurobin-console/ConsolaNeuroBIN.html" aria-label="Volver a la consola" class="w-10 h-10 rounded-md border border-outline-variant bg-surface-container-low text-on-surface flex items-center justify-center hover:border-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Kumi — Demo de cuatro capas</h1>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container">Interpretación finita experimental</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Propuesta conceptual de José Francisco Cantoriano Leyva · No cálculo transfinito ni certificación.
+            </p>
+          </div>
+        </div>
+
+        <button id="btn-run-demo" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Ejecutar demo de cuatro capas</span>
+        </button>
+      </div>
+      <nav aria-label="Navegación principal" class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-page-margin flex items-center gap-xs">
+          <a href="../neurobin-console/ConsolaNeuroBIN.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Consola</span>
+          </a>
+          <a href="../live-tracking/LiveTracking.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">satellite_alt</span>
+            <span data-design-text-token="label-lg">Live Tracking</span>
+          </a>
+          <a href="../network-topology/NetworkTopology.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">Topología</span>
+          </a>
+          <a href="../isc-summary/SumarioISC.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Sumario ISC</span>
+          </a>
+          <a href="../kumi-engine/KumiEngine.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+            <span data-design-text-token="label-lg">Kumi Engine ℵ₁</span>
+          </a>
+          <a href="../kumi-ui/KumiUICommandCenter.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+            <span data-design-text-token="label-lg">Kumi-UI</span>
+          </a>
+          <a href="../aea-foundation/FundamentacionAEA.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">functions</span>
+            <span data-design-text-token="label-lg">Fundamentación AEA</span>
+          </a>
+          <a href="../cantor-recursion/RecursionCantor.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">neurology</span>
+            <span data-design-text-token="label-lg">Recursión Cantor</span>
+          </a>
+          <a href="../kumi-four-layer-demo/KumiFourLayerDemo.html" aria-current="page" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-primary text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg">Demo 4 Capas</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-xl flex flex-col gap-xl">
+
+      <!-- Scope & Review Disclaimer Banner -->
+      <section aria-label="Alcance de la demo de revisión" class="p-md rounded-md bg-surface-container-low border border-outline-variant flex items-start gap-md">
+        <span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">info</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          <strong class="text-on-surface">Demo de revisión:</strong> sin ML-KEM, TPM, satélite, GCP o telemetría. Las capas no aportan seguridad por su cardinalidad.
+        </p>
+      </section>
+
+      <!-- 2x2 Four Experimental Layers Grid -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-stretch">
+
+        <!-- Capa I · Índices y datos finitos -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">I · Índices y datos finitos</h2>
+            <button id="btn-frontier-example" type="button" class="px-sm py-xs rounded-sm border border-outline-variant bg-surface-container-lowest hover:border-primary text-primary font-mono text-mono-sm transition-colors duration-state-change ease-state-change">
+              Ejemplo frontera m=167, d=1
+            </button>
+          </header>
+
+          <div class="p-lg flex-1 flex flex-col gap-md">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Ejemplo inicial sintético: 1000 bits y 6 diferencias. Sustituye los vectores por datos binarios no sensibles. Los vectores y el mensaje se mantienen en memoria del navegador; los parámetros numéricos sí se guardan en la plataforma.
+            </p>
+
+            <div class="grid grid-cols-1 gap-sm">
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Vector A</span>
+                <textarea id="input-vec-a" rows="2" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface p-sm focus:border-primary focus:ring-0"></textarea>
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Vector B</span>
+                <textarea id="input-vec-b" rows="2" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface p-sm focus:border-primary focus:ring-0"></textarea>
+              </label>
+            </div>
+
+            <div class="p-sm rounded-sm bg-surface-container-low border border-outline-variant flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Conteo exacto</span>
+              <span id="res-layer-1" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">m = 1000 · d = 6</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Capa II · Semejanza y umbrales -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">II · Semejanza y umbrales</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">β = 1 − d/m</span>
+          </header>
+
+          <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-md">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                β = 1 − d/m. Los límites se calculan con fracciones y enteros, sin redondear el umbral.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">H (decimal exacto)</span>
+                  <input id="input-h" type="text" value="0.9998" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface p-sm focus:border-primary focus:ring-0 tabular-nums">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">epsilon (decimal exacto)</span>
+                  <input id="input-eps" type="text" value="0.9940" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface p-sm focus:border-primary focus:ring-0 tabular-nums">
+                </label>
+              </div>
+            </div>
+
+            <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Evaluación racional exacta</span>
+              <p id="res-layer-2" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">
+                β = 994/1000 (0.994000) · β ≥ ε (exacto) · β &lt; H
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Capa III · Cantor finito y configuración -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">III · Cantor finito y configuración</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary">Experimental</span>
+          </header>
+
+          <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-md">
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Profundidad n</span>
+                <input id="input-n" type="number" min="1" max="32" value="12" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface p-sm focus:border-primary focus:ring-0 tabular-nums">
+              </label>
+
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Mapeo propuesto SOLO para esta demo: los primeros n bits seleccionan el intervalo cuyo inicio es Σ 2bₖ/3ᵏ. Es un mapeo muchos-a-uno si n&lt;m; no preserva necesariamente la semejanza y no es una definición validada del autor.
+              </p>
+            </div>
+
+            <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Intervalo de Cantor (primeros n bits)</span>
+              <p id="res-layer-3" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">
+                Inicio A: 0.0000000000 · Colisión n&lt;m: Sí (muchos-a-uno)
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Capa IV · Prueba criptográfica finita -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">IV · Prueba criptográfica finita</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-success-container text-on-success-container">Web Crypto</span>
+          </header>
+
+          <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-md">
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Mensaje de prueba (no sensible)</span>
+                <input id="input-msg" type="text" value="Prueba experimental finita Kumi de 4 capas" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-body text-body-md text-on-surface p-sm focus:border-primary focus:ring-0">
+              </label>
+
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                AES-256-GCM real mediante Web Crypto, con clave efímera. Se comprueba recuperación exacta y rechazo de una alteración del ciphertext. No se implementan cardinales inaccesibles, AEA, encapsulación ML-KEM ni gestión de claves para producción.
+              </p>
+            </div>
+
+            <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Resultado Web Crypto AES-256-GCM</span>
+              <p id="res-layer-4" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">
+                Listo para ejecutar prueba con clave efímera.
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-md flex flex-wrap items-center justify-between gap-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Apoyo de redacción y revisión: Academia Co-scientist Beta. Sin representación institucional ni aprobación regulatoria.
+        </p>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">
+          No se solicitan claves API o identificadores de dispositivo.
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const vecAEl = document.getElementById('input-vec-a');
+      const vecBEl = document.getElementById('input-vec-b');
+      const hEl = document.getElementById('input-h');
+      const epsEl = document.getElementById('input-eps');
+      const nEl = document.getElementById('input-n');
+      const msgEl = document.getElementById('input-msg');
+
+      const res1 = document.getElementById('res-layer-1');
+      const res2 = document.getElementById('res-layer-2');
+      const res3 = document.getElementById('res-layer-3');
+      const res4 = document.getElementById('res-layer-4');
+
+      const frontierBtn = document.getElementById('btn-frontier-example');
+      const runBtn = document.getElementById('btn-run-demo');
+
+      function makeSyntheticPair(m, d) {
+        let a = '';
+        let b = '';
+        for (let i = 0; i < m; i++) {
+          const bit = (i * 7 + 3) % 2 === 0 ? '1' : '0';
+          a += bit;
+          b += i < d ? (bit === '1' ? '0' : '1') : bit;
+        }
+        return { a, b };
+      }
+
+      function parseDecimalFraction(str) {
+        const clean = str.trim();
+        if (!/^\d+(\.\d+)?$/.test(clean)) return null;
+        const parts = clean.split('.');
+        const intPart = parts[0];
+        const fracPart = parts[1] || '';
+        const den = 10n ** BigInt(fracPart.length);
+        const num = BigInt(intPart + fracPart);
+        return { num, den };
+      }
+
+      function compareRat(n1, d1, n2, d2) {
+        const left = n1 * d2;
+        const right = n2 * d1;
+        if (left > right) return 1;
+        if (left < right) return -1;
+        return 0;
+      }
+
+      function cantorIntervalStart(bits, n) {
+        const limit = Math.min(bits.length, n);
+        let sum = 0;
+        let pow3 = 3;
+        for (let k = 0; k < limit; k++) {
+          const bk = bits[k] === '1' ? 1 : 0;
+          sum += (2 * bk) / pow3;
+          pow3 *= 3;
+        }
+        return sum;
+      }
+
+      function evaluateFiniteLayers() {
+        const a = vecAEl.value.replace(/[^01]/g, '');
+        const b = vecBEl.value.replace(/[^01]/g, '');
+        const m = Math.min(a.length, b.length);
+        let d = 0;
+        for (let i = 0; i < m; i++) {
+          if (a[i] !== b[i]) d++;
+        }
+
+        res1.textContent = m > 0
+          ? `m = ${m} · d = ${d}`
+          : 'Ingresa vectores binarios válidos (0 y 1)';
+
+        if (m === 0) return;
+
+        const betaNum = BigInt(m - d);
+        const betaDen = BigInt(m);
+        const betaFloat = ((m - d) / m).toFixed(6);
+
+        const hRat = parseDecimalFraction(hEl.value);
+        const epsRat = parseDecimalFraction(epsEl.value);
+        if (hRat && epsRat) {
+          const cmpH = compareRat(betaNum, betaDen, hRat.num, hRat.den);
+          const cmpEps = compareRat(betaNum, betaDen, epsRat.num, epsRat.den);
+          const hRel = cmpH >= 0 ? 'β ≥ H' : 'β < H';
+          const epsRel = cmpEps >= 0 ? 'β ≥ ε' : 'β < ε';
+          res2.textContent = `β = ${m - d}/${m} (${betaFloat}) · ${epsRel} · ${hRel}`;
+        } else {
+          res2.textContent = `β = ${m - d}/${m} (${betaFloat}) · Verifica decimales exactos`;
+        }
+
+        const n = Math.max(1, Math.min(32, parseInt(nEl.value || '12', 10)));
+        const startA = cantorIntervalStart(a, n);
+        const startB = cantorIntervalStart(b, n);
+        const manyToOne = n < m ? 'Sí (n < m, muchos-a-uno)' : 'No (n ≥ m)';
+        res3.textContent = `A: ${startA.toFixed(8)} · B: ${startB.toFixed(8)} · Colisión: ${manyToOne}`;
+      }
+
+      async function runCryptoLayer() {
+        if (!window.crypto || !window.crypto.subtle) {
+          res4.textContent = 'Web Crypto no disponible en este contexto.';
+          return;
+        }
+        try {
+          const enc = new TextEncoder();
+          const dec = new TextDecoder();
+          const plainBytes = enc.encode(msgEl.value || '');
+          const key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plainBytes);
+          const decryptedBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipherBuf);
+          const recovered = dec.decode(decryptedBuf);
+          const exactOk = recovered === (msgEl.value || '');
+
+          // Tamper 1 byte to verify rejection
+          const tampered = new Uint8Array(cipherBuf.slice(0));
+          tampered[0] ^= 0xff;
+          let tamperRejected = false;
+          try {
+            await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, tampered);
+          } catch (e) {
+            tamperRejected = true;
+          }
+
+          res4.textContent = exactOk && tamperRejected
+            ? 'Recuperación exacta: OK · Alteración rechazada: OK (AES-256-GCM)'
+            : 'Verificación incompleta en Web Crypto.';
+        } catch (err) {
+          res4.textContent = 'Error en Web Crypto: ' + (err && err.message ? err.message : 'desconocido');
+        }
+      }
+
+      const initPair = makeSyntheticPair(1000, 6);
+      vecAEl.value = initPair.a;
+      vecBEl.value = initPair.b;
+      evaluateFiniteLayers();
+
+      frontierBtn.addEventListener('click', () => {
+        const pair = makeSyntheticPair(167, 1);
+        vecAEl.value = pair.a;
+        vecBEl.value = pair.b;
+        evaluateFiniteLayers();
+      });
+
+      runBtn.addEventListener('click', async () => {
+        evaluateFiniteLayers();
+        await runCryptoLayer();
+      });
+    })();
+  </script>
+
+
+</body></html>

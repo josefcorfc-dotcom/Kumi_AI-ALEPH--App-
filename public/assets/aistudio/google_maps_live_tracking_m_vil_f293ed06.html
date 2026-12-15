@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Maps Live Tracking (Móvil) — NeuroBIN ALEPH-Σ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6F8F2',
+        'on-secondary-container': '#173532',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#552007',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'success': '#005C55',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F8F2',
+        'on-success-container': '#003733',
+        'background': '#F7FAF8',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-dim': '#D7DBD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'surface-container-highest': '#E0E3E1',
+        'on-surface': '#181C1C',
+        'surface-variant': '#D9E5E2',
+        'on-surface-variant': '#3E4947',
+        'outline': '#56615F',
+        'outline-variant': '#BDC9C6',
+        'inverse-surface': '#2D3130',
+        'inverse-on-surface': '#EEF1F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Contextual Top Bar -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20 px-lg py-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <a href="../android-cph2669/AndroidCPH2669.html" aria-label="Volver a CPH2669" class="w-9 h-9 rounded-md border border-outline-variant bg-surface-container-low text-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Live Tracking</h1>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">SQ-3000_G6 · SRT 100%</p>
+        </div>
+      </div>
+
+      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container shrink-0">
+        <span class="inline-block w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">EN VIVO</span>
+      </span>
+    </header>
+
+    <!-- Mobile Content -->
+    <main class="flex-1 px-lg py-lg flex flex-col gap-lg">
+
+      <!-- 2x2 Vector Telemetry Grid -->
+      <section aria-label="Telemetría de vector móvil" class="grid grid-cols-2 gap-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col justify-between gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Coordenadas</span>
+          <p id="m-coords" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">30.5608° N, 115.9392° W</p>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Radio: 1.8 km</span>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col justify-between gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Rumbo / Vel.</span>
+          <p id="m-heading" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">064° · 18.4 km/h</p>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Jitter: 0.11 ms</span>
+        </article>
+      </section>
+
+      <!-- GNSS San Quintín Unlock Control -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">GNSS San Quintín</h2>
+          <span id="ltm-gnss-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-full bg-success-container text-on-success-container">DESBLOQUEADO</span>
+        </div>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">30.5608° N · 115.9392° W · 0.048 ms</p>
+        <p id="ltm-gnss-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">14/14 satélites desbloqueados en portadora UHDF 97.50 GHz.</p>
+        <button id="ltm-btn-gnss-unlock" type="button" class="w-full inline-flex items-center justify-center gap-sm px-md py-sm rounded border border-primary bg-secondary-container text-on-secondary-container font-label text-label-lg">
+          <span id="ltm-gnss-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+          <span id="ltm-gnss-btn-label" data-design-text-token="label-lg">GNSS San Quintín desbloqueado</span>
+        </button>
+      </article>
+
+      <!-- Mobile Map Trajectory Card -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+        <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Trayectoria GPS</h2>
+          <button id="btn-m-center" type="button" class="px-sm py-xs rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-sm">
+            Centrar nodo
+          </button>
+        </header>
+
+        <div class="p-md bg-surface-container-low">
+          <div class="w-full rounded-sm border border-outline-variant bg-surface-container-lowest overflow-hidden">
+            <svg viewBox="0 0 340 200" class="w-full h-auto block" role="img" aria-label="Mapa de trayectoria GPS del nodo SQ-3000_G6">
+              <defs>
+                <pattern id="m-map-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E0E3E1" stroke-width="1"></path>
+                </pattern>
+              </defs>
+              <rect width="340" height="200" fill="url(#m-map-grid)"></rect>
+              <circle cx="200" cy="95" r="58" fill="#D6F8F2" fill-opacity="0.45" stroke="#005C55" stroke-width="1" stroke-dasharray="4 3"></circle>
+              <polyline points="48,158 104,138 156,118 200,95" fill="none" stroke="#005C55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              <circle cx="48" cy="158" r="4" fill="#466460"></circle>
+              <circle cx="104" cy="138" r="4" fill="#466460"></circle>
+              <circle cx="156" cy="118" r="4" fill="#466460"></circle>
+              <circle cx="200" cy="95" r="9" fill="#005C55" stroke="#FFFFFF" stroke-width="2"></circle>
+              <rect x="148" y="60" width="104" height="20" rx="4" fill="#FFFFFF" stroke="#BDC9C6"></rect>
+              <text x="200" y="74" text-anchor="middle" fill="#181C1C" font-family="Spline Sans Mono, monospace" font-size="9.5" font-weight="500">SQ-3000_G6</text>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- Recent Waypoints -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+        <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Puntos de rastreo</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">4.8 ms E2E</span>
+        </header>
+        <ul class="divide-y divide-outline-variant">
+          <li class="px-lg py-sm flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">30.56080, -115.93920</span>
+              <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">04:25:42Z</time>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-success-container text-on-success-container">SRT 100%</span>
+          </li>
+          <li class="px-lg py-sm flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">30.55960, -115.94180</span>
+              <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">04:24:10Z</time>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-success-container text-on-success-container">SRT 100%</span>
+          </li>
+        </ul>
+      </article>
+
+    </main>
+
+    <!-- Android Bottom Navigation Bar -->
+    <nav aria-label="Navegación Android" class="fixed bottom-0 inset-x-0 z-20 bg-surface-container-lowest border-t border-outline-variant px-xs py-xs grid grid-cols-6">
+      <a href="../neurobin-console-mobile/ConsolaNeuroBINMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Consola</span>
+      </a>
+      <a href="../live-tracking-mobile/LiveTrackingMobile.html" aria-current="page" class="flex flex-col items-center justify-center py-xs text-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">satellite_alt</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Rastreo</span>
+      </a>
+      <a href="../kumi-engine-mobile/KumiEngineMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Planos</span>
+      </a>
+      <a href="../kumi-ui-mobile/KumiUIMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Kumi-UI</span>
+      </a>
+      <a href="../kumi-four-layer-demo-mobile/KumiFourLayerDemoMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">4 Capas</span>
+      </a>
+      <a href="../android-cph2669/AndroidCPH2669.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">CPH2669</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-m-center');
+      const coords = document.getElementById('m-coords');
+      btn.addEventListener('click', () => {
+        btn.textContent = 'Centrado';
+        coords.textContent = '30.56080° N, 115.93920° W';
+        setTimeout(() => {
+          btn.textContent = 'Centrar nodo';
+        }, 1400);
+      });
+
+      let ltmGnssUnlocked = true;
+      const ltmGnssBtn = document.getElementById('ltm-btn-gnss-unlock');
+      const ltmGnssBadge = document.getElementById('ltm-gnss-badge');
+      const ltmGnssDesc = document.getElementById('ltm-gnss-desc');
+      const ltmGnssIcon = document.getElementById('ltm-gnss-icon');
+      const ltmGnssLabel = document.getElementById('ltm-gnss-btn-label');
+      ltmGnssBtn.addEventListener('click', () => {
+        ltmGnssUnlocked = !ltmGnssUnlocked;
+        ltmGnssBadge.textContent = ltmGnssUnlocked ? 'DESBLOQUEADO' : 'BLOQUEADO';
+        ltmGnssBadge.className = ltmGnssUnlocked
+          ? 'font-label text-label-sm px-sm py-xs rounded-full bg-success-container text-on-success-container'
+          : 'font-label text-label-sm px-sm py-xs rounded-full bg-tertiary-container text-on-tertiary-container';
+        ltmGnssDesc.textContent = ltmGnssUnlocked
+          ? '14/14 satélites desbloqueados en portadora UHDF 97.50 GHz.'
+          : '14/14 satélites bloqueados en portadora UHDF 97.50 GHz.';
+        ltmGnssIcon.textContent = ltmGnssUnlocked ? 'lock_open' : 'lock';
+        ltmGnssLabel.textContent = ltmGnssUnlocked ? 'GNSS San Quintín desbloqueado' : 'Desbloquear GNSS San Quintín';
+      });
+    })();
+  </script>
+
+
+</body></html>

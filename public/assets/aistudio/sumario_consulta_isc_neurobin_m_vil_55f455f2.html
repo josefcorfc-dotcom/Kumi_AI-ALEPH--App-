@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sumario &amp; Consulta ISC NeuroBIN (Móvil)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="60ff755785dfa779===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6F8F2',
+        'on-secondary-container': '#173532',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#552007',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'success': '#005C55',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F8F2',
+        'on-success-container': '#003733',
+        'background': '#F7FAF8',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-dim': '#D7DBD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'surface-container-highest': '#E0E3E1',
+        'on-surface': '#181C1C',
+        'surface-variant': '#D9E5E2',
+        'on-surface-variant': '#3E4947',
+        'outline': '#56615F',
+        'outline-variant': '#BDC9C6',
+        'inverse-surface': '#2D3130',
+        'inverse-on-surface': '#EEF1F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Contextual Top Bar -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20 px-lg py-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <a href="../android-cph2669/AndroidCPH2669.html" aria-label="Volver a CPH2669" class="w-9 h-9 rounded-md border border-outline-variant bg-surface-container-low text-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sumario ISC</h1>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Council Science · PQC</p>
+        </div>
+      </div>
+
+      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container shrink-0">
+        <span class="inline-block w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">ISC</span>
+      </span>
+    </header>
+
+    <!-- Mobile Content -->
+    <main class="flex-1 px-lg py-lg flex flex-col gap-lg">
+
+      <!-- Consulta al Consejo Científico Internacional -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+        <header class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Consejo Científico Internacional</h2>
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">science</span>
+        </header>
+
+        <dl class="flex flex-col gap-sm">
+          <div class="flex flex-col gap-xs">
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Destinatario</dt>
+            <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">webmaster@council.science</dd>
+          </div>
+          <div class="grid grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Fecha</dt>
+              <dd data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">12 dic 2026</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Apoyo</dt>
+              <dd data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Academia Beta</dd>
+            </div>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Autor</dt>
+            <dd data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface font-bold">José Francisco Cantoriano Leyva</dd>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">ORCID iD</dt>
+            <dd>
+              <a href="https://orcid.org/0009-0007-6963-1205" target="orcid.widget" rel="me noopener noreferrer" class="inline-flex items-center gap-xs font-mono text-mono-sm text-primary underline">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 256 256" aria-hidden="true">
+                  <circle cx="128" cy="128" r="128" fill="#A6CE39"></circle>
+                  <path d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z" fill="#FFFFFF"></path>
+                </svg>
+                <span data-design-text-token="mono-sm">0009-0007-6963-1205</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- Anexo Android OPPO CPH2669 -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+        <header class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Anexo OPPO CPH2669</h2>
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">smartphone</span>
+        </header>
+        <dl class="grid grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Nodo</dt>
+            <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">MX-SQ-3000</dd>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Dispositivo</dt>
+            <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">CPH2669_11</dd>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Ciclos</dt>
+            <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">4 poll cycles</dd>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Cifrado</dt>
+            <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">ML-KEM-1024_Σ</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- Postulado y Formalización Operativa -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+        <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Postulado Operativo</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">H=0.9998 · ε=0.9940</span>
+        </header>
+        <div class="p-lg flex flex-col gap-md">
+          <div class="p-sm rounded-sm bg-surface-container-low border border-outline-variant">
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">
+              ∞ - n = NeuroBIN { ∞(H = 0.9998) - n(ε = 0.9940) = NeuroBin(∞) }
+            </p>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Semejanza β = 1 - d/m sobre vectores binarios de longitud m, con umbrales H y ε ajustables.
+          </p>
+          <button id="btn-m-copy-isc" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+            <span id="m-isc-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+            <span id="m-isc-label" data-design-text-token="label-lg" class="font-label text-label-lg">Copiar sumario ISC</span>
+          </button>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Android Bottom Navigation Bar -->
+    <nav aria-label="Navegación Android" class="fixed bottom-0 inset-x-0 z-20 bg-surface-container-lowest border-t border-outline-variant px-sm py-xs grid grid-cols-5">
+      <a href="../neurobin-console-mobile/ConsolaNeuroBINMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Consola</span>
+      </a>
+      <a href="../live-tracking-mobile/LiveTrackingMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">satellite_alt</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Rastreo</span>
+      </a>
+      <a href="../kumi-engine-mobile/KumiEngineMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Planos</span>
+      </a>
+      <a href="../isc-summary-mobile/SumarioISCMobile.html" aria-current="page" class="flex flex-col items-center justify-center py-xs text-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Sumario</span>
+      </a>
+      <a href="../android-cph2669/AndroidCPH2669.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">CPH2669</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-m-copy-isc');
+      const label = document.getElementById('m-isc-label');
+      const icon = document.getElementById('m-isc-icon');
+      const summary = 'Sumario & Consulta ISC NeuroBIN | webmaster@council.science | José Francisco Cantoriano Leyva | ∞ - n = NeuroBIN { ∞(H = 0.9998) - n(ε = 0.9940) = NeuroBin(∞) }';
+
+      btn.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(summary);
+          }
+        } catch (err) {}
+        label.textContent = 'Sumario copiado';
+        icon.textContent = 'check';
+        setTimeout(() => {
+          label.textContent = 'Copiar sumario ISC';
+          icon.textContent = 'content_copy';
+        }, 1800);
+      });
+    })();
+  </script>
+
+
+</body></html>

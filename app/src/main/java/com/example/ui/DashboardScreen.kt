@@ -137,6 +137,15 @@ fun DashboardScreen(
                         Text("${telemetry.targetEndpoint} | ${telemetry.encryption}", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Medium)
                     }
                 }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column {
+                        Text("URI Ingerido (Media Downloads):", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(telemetry.ingestedUri, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Medium)
+                    }
+                }
             }
         }
 
