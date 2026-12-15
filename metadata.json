@@ -1,0 +1,6 @@
+{
+  "name": "Neurobin Aleph Engine",
+  "description": "Node MX-SQ-3000 telemeter and Cantor recursion engine",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
