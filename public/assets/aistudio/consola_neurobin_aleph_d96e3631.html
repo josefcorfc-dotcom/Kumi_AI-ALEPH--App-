@@ -1,0 +1,799 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consola NeuroBIN ALEPH-Σ — Nodo SQ-3000_G6</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6F8F2',
+        'on-secondary-container': '#173532',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#552007',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'success': '#005C55',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F8F2',
+        'on-success-container': '#003733',
+        'background': '#F7FAF8',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-dim': '#D7DBD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'surface-container-highest': '#E0E3E1',
+        'on-surface': '#181C1C',
+        'surface-variant': '#D9E5E2',
+        'on-surface-variant': '#3E4947',
+        'outline': '#56615F',
+        'outline-variant': '#BDC9C6',
+        'inverse-surface': '#2D3130',
+        'inverse-on-surface': '#EEF1F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Identity & Operational Status Bar -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-page-margin py-md flex flex-wrap items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">graphic_eq</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">NeuroBIN ALEPH-Σ</h1>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant">v28.3.1-OMEGA</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container">SQ-3000_G6 · ℵ₁</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Operador: JOSÉ FRANCISCO CANTORIANO LEYVA (<span class="font-mono text-mono-sm">CALF8712186T5</span>)
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-md">
+          <div class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-success-container text-on-success-container border border-outline-variant">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Sistema operativo" class="inline-block w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">OPERATIONAL · ALL SYSTEMS NOMINAL</span>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="btn-live-session" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span id="btn-live-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            <span id="btn-live-label" data-design-text-token="label-lg" class="font-label text-label-lg">Iniciar sesión en vivo</span>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Navegación principal" class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-page-margin flex items-center gap-xs">
+          <a href="../neurobin-console/ConsolaNeuroBIN.html" aria-current="page" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-primary text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Consola</span>
+          </a>
+          <a href="../live-tracking/LiveTracking.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">satellite_alt</span>
+            <span data-design-text-token="label-lg">Live Tracking</span>
+          </a>
+          <a href="../network-topology/NetworkTopology.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">Topología</span>
+          </a>
+          <a href="../isc-summary/SumarioISC.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Sumario ISC</span>
+          </a>
+          <a href="../kumi-engine/KumiEngine.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+            <span data-design-text-token="label-lg">Kumi Engine ℵ₁</span>
+          </a>
+          <a href="../kumi-ui/KumiUICommandCenter.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+            <span data-design-text-token="label-lg">Kumi-UI</span>
+          </a>
+          <a href="../aea-foundation/FundamentacionAEA.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">functions</span>
+            <span data-design-text-token="label-lg">Fundamentación AEA</span>
+          </a>
+          <a href="../cantor-recursion/RecursionCantor.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">neurology</span>
+            <span data-design-text-token="label-lg">Recursión Cantor</span>
+          </a>
+          <a href="../kumi-four-layer-demo/KumiFourLayerDemo.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg">Demo 4 Capas</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Console Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-xl flex flex-col gap-xl">
+
+      <!-- 4-Metric Telemetry Strip -->
+      <section aria-label="Telemetría en vivo del nodo SQ-3000_G6" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+
+        <!-- Metric 1: Operational Frequency -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Pulso operativo</h2>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">bolt</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">97.050 GHz</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Na_K_97.050GHz_VIVA</p>
+          </div>
+        </article>
+
+        <!-- Metric 2: SRT Health -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Integridad SRT</h2>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">verified</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">100%</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0.00% DROP · ARQ ACTIVO</p>
+          </div>
+        </article>
+
+        <!-- Metric 3: L2 Buffer Util -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Buffer L2 (Anillo)</h2>
+            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">memory</span>
+          </header>
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-baseline justify-between gap-sm">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">14.2%</p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">14.2 / 100 MB</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="14.2" aria-valuemin="0" aria-valuemax="100" aria-label="Uso de buffer L2">
+              <div class="h-full bg-primary rounded-full" style="width: 14.2%;"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Metric 4: Latency E2E & PCM Jitter -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Latencia E2E</h2>
+            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">speed</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">4.8 ms</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Jitter PCM: 0.11 ms</p>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Live Audio Waveform & Frequency Pulse Monitor -->
+      <section aria-label="Monitor de onda de audio en vivo y pulso de frecuencia">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">equalizer</span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Monitor de onda de audio y pulso de frecuencia</h2>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">PCM 48 kHz · 24-bit · Jitter 0.11 ms · Namespace ℵ₁</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-sm">
+              <span id="pulse-mode-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-success-container text-on-success-container">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">97.050 GHz · PORTADORA ACTIVA</span>
+              </span>
+              <span id="rms-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface tabular-nums">RMS: -14.2 dBFS</span>
+            </div>
+          </header>
+
+          <div class="p-lg bg-surface-container-low">
+            <div class="w-full h-[140px] rounded-sm border border-outline-variant bg-surface-container-lowest overflow-hidden relative">
+              <canvas id="audio-waveform-canvas" class="w-full h-full block" aria-label="Forma de onda de audio en vivo y pulso de 97.050 GHz"></canvas>
+            </div>
+          </div>
+
+          <footer class="px-lg py-sm border-t border-outline-variant bg-surface-container-lowest flex flex-wrap items-center justify-between gap-md">
+            <div class="flex flex-wrap items-center gap-lg">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Pulso: <strong class="text-primary font-medium">Na_K_97.050GHz_VIVA</strong></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Anillo L2: <strong class="text-on-surface font-medium">14.2 / 100 MB</strong></span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">SRT: 100% INTEGRITY · 0.00% DROP</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Two-Column Workspace: Event Stream (7 cols) & Engine Config / Swift (5 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+        <!-- Left Column: Live Event Log Stream & Google Maps Node View -->
+        <div class="lg:col-span-7 flex flex-col gap-lg">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Registro de eventos</h2>
+                <span id="log-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container tabular-nums">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">6</span>
+                </span>
+              </div>
+
+              <!-- Level Filter Chips -->
+              <div class="flex flex-wrap items-center gap-xs" role="group" aria-label="Filtrar eventos por nivel">
+                <button data-filter="ALL" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip inline-flex items-center gap-xs px-md py-xs rounded-full border border-primary bg-secondary-container text-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Todos</span>
+                </button>
+                <button data-filter="SUCCESS" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-xs px-md py-xs rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">SUCCESS</span>
+                </button>
+                <button data-filter="PULSE" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-xs px-md py-xs rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">PULSE</span>
+                </button>
+                <button data-filter="INFO" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-xs px-md py-xs rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">INFO</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Log Rows -->
+            <ul id="log-list" class="divide-y divide-outline-variant">
+              <li data-level="SUCCESS" class="log-item px-lg py-md flex flex-col gap-xs hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-success-container text-on-success-container">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">SUCCESS</span>
+                    </span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ID: 1797307635297.2373</span>
+                  </div>
+                  <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-12-15T04:07:15.297Z</time>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Código Swift exportado al portapapeles.</p>
+              </li>
+
+              <li data-level="SUCCESS" class="log-item px-lg py-md flex flex-col gap-xs hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-success-container text-on-success-container">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">SUCCESS</span>
+                    </span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ID: 1797304830326.4282</span>
+                  </div>
+                  <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-12-15T03:20:30.326Z</time>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Consulta Gemini AI procesada para JOSÉ FRANCISCO CANTORIANO LEYVA (CALF8712186T5)</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Tokens / Prompt OK</p>
+              </li>
+
+              <li data-level="INFO" class="log-item px-lg py-md flex flex-col gap-xs hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm">
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-container-high text-on-surface-variant">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">INFO</span>
+                    </span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ID: 4</span>
+                  </div>
+                  <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-12-15T03:17:30.830Z</time>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Namespace ℵ₁ Transfinite Gateway Connected</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Node SQ-3000_G6 | Operator: JOSÉ FRANCISCO CANTORIANO LEYVA</p>
+              </li>
+
+              <li data-level="PULSE" class="log-item px-lg py-md flex flex-col gap-xs hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-tertiary-container text-on-tertiary-container">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">PULSE</span>
+                    </span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ID: 3</span>
+                  </div>
+                  <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-12-15T03:17:00.830Z</time>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Frequency Pulse Synchronized: 97.050GHz [Na_K_97.050GHz_VIVA]</p>
+              </li>
+
+              <li data-level="SUCCESS" class="log-item px-lg py-md flex flex-col gap-xs hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-success-container text-on-success-container">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">SUCCESS</span>
+                    </span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ID: 2</span>
+                  </div>
+                  <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-12-15T03:16:30.830Z</time>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Firebase AppCheck Verified: cantoriano-leyvajf</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant break-all">AppId: 1:393021262209:web:77d45e9ade3a21864d0080</p>
+              </li>
+
+              <li data-level="INFO" class="log-item px-lg py-md flex flex-col gap-xs hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm">
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-container-high text-on-surface-variant">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">INFO</span>
+                    </span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ID: 1</span>
+                  </div>
+                  <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-12-15T03:16:00.830Z</time>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Core Engine Initialization: NeuroBIN ALEPH-Σ v28.3.1-OMEGA</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Google Maps Node & Link Telemetry Card -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">location_on</span>
+                <div class="flex flex-col">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Geolocalización del nodo SQ-3000_G6</h2>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">19.4326° N, 99.1332° W · Enlace 97.050 GHz</p>
+                </div>
+              </div>
+
+              <!-- COMPONENT: button-with-icon -->
+              <button id="btn-recenter-map" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">my_location</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Centrar nodo</span>
+              </button>
+            </header>
+
+            <div class="relative w-full min-h-[280px] bg-surface-container-low">
+              <div id="neurobin-map" class="w-full h-[280px]" aria-label="Mapa interactivo de Google Maps del nodo SQ-3000_G6"></div>
+              <div id="map-fallback" hidden class="p-xl flex flex-col items-center justify-center text-center gap-sm min-h-[280px]">
+                <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">map</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Google Maps listo para inicializar</p>
+                <p id="map-fallback-msg" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-prose">
+                  Esperando respuesta de Google Maps JavaScript API para el nodo SQ-3000_G6 (19.4326, -99.1332).
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right Column: Custody Parameters & Swift Configuration -->
+        <div class="lg:col-span-5 flex flex-col gap-lg">
+
+          <!-- Custody & Firebase Parameters Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Identidad y custodia</h2>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">lock</span>
+            </header>
+
+            <dl class="grid grid-cols-1 gap-md">
+              <div class="flex flex-col gap-xs">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Sello de custodia</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">AEA-LOCKED-512-CANTOR-V25</dd>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Proyecto GCP / Firebase</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">cantoriano-leyvajf</dd>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Endpoint destino</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">satappmx.movil@sat.gob.mx</dd>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Firebase App ID</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant break-all">1:393021262209:web:77d45e9ade3a21864d0080</dd>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">ORCID iD del operador</dt>
+                <dd>
+                  <a id="cy-effective-orcid-url" href="https://orcid.org/0009-0007-6963-1205" target="orcid.widget" rel="me noopener noreferrer" class="inline-flex items-center gap-xs font-mono text-mono-sm text-primary underline hover:text-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 256 256" aria-hidden="true">
+                      <circle cx="128" cy="128" r="128" fill="#A6CE39"></circle>
+                      <path d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z" fill="#FFFFFF"></path>
+                    </svg>
+                    <span data-design-text-token="mono-sm">https://orcid.org/0009-0007-6963-1205</span>
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Swift Engine Config Card -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">NeuroBINEngineConfig.swift</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Live Audio &amp; Engine Configuration</p>
+              </div>
+
+              <!-- COMPONENT: button-with-icon -->
+              <button id="btn-copy-swift" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span id="copy-icon" class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">content_copy</span>
+                <span id="copy-label" data-design-text-token="label-lg" class="font-label text-label-lg">Copiar código Swift</span>
+              </button>
+            </header>
+
+            <div class="p-lg bg-surface-container-low overflow-x-auto">
+              <pre id="swift-code" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface leading-relaxed">import Foundation
+import FirebaseCore
+import FirebaseAppCheck
+
+public struct NeuroBINEngineConfig {
+    public static let projectId = &#34;cantoriano-leyvajf&#34;
+    public static let namespace = &#34;ℵ₁&#34;
+    public static let targetEndpoint = &#34;satappmx.movil@sat.gob.mx&#34;
+    public static let custodySeal = &#34;AEA-LOCKED-512-CANTOR-V25&#34;
+    public static let frequencyPulse = &#34;97.050GHz&#34;
+}
+
+public final class NeuroBINGenerativeEngine {
+    private let appId: String
+
+    public init(appId: String = &#34;1:393021262209:web:77d45e9ade3a21864d0080&#34;) {
+        self.appId = appId
+    }
+
+    public func executeLiveAudioSession() async {
+        print(&#34;Iniciando sesión NeuroBIN Live Engine bajo Namespace \(NeuroBINEngineConfig.namespace)...&#34;)
+        print(&#34;Proyecto Firebase asignado: \(NeuroBINEngineConfig.projectId)&#34;)
+        let pulseIdentifier = &#34;Na_K_\(NeuroBINEngineConfig.frequencyPulse)_VIVA&#34;
+        print(&#34;Pulso operativo generado: \(pulseIdentifier)&#34;)
+    }
+}</pre>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const filterButtons = document.querySelectorAll('.filter-chip');
+      const logList = document.getElementById('log-list');
+      const logCountBadge = document.getElementById('log-count-badge').querySelector('span');
+      const copyBtn = document.getElementById('btn-copy-swift');
+      const copyLabel = document.getElementById('copy-label');
+      const copyIcon = document.getElementById('copy-icon');
+      const swiftCode = document.getElementById('swift-code').textContent;
+      const liveBtn = document.getElementById('btn-live-session');
+      const liveLabel = document.getElementById('btn-live-label');
+      const liveIcon = document.getElementById('btn-live-icon');
+
+      let activeFilter = 'ALL';
+      let sessionActive = false;
+
+      function applyFilter(level) {
+        activeFilter = level;
+        const items = logList.querySelectorAll('.log-item');
+        let visibleCount = 0;
+
+        items.forEach((item) => {
+          const matches = level === 'ALL' || item.dataset.level === level;
+          item.hidden = !matches;
+          if (matches) visibleCount += 1;
+        });
+
+        logCountBadge.textContent = String(visibleCount);
+
+        filterButtons.forEach((btn) => {
+          const isSelected = btn.dataset.filter === level;
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            btn.classList.remove('border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface-variant');
+            btn.classList.add('border-primary', 'bg-secondary-container', 'text-on-secondary-container');
+          } else {
+            btn.classList.remove('border-primary', 'bg-secondary-container', 'text-on-secondary-container');
+            btn.classList.add('border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface-variant');
+          }
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+      });
+
+      function appendLog(level, message, details) {
+        const nowIso = new Date().toISOString();
+        const li = document.createElement('li');
+        li.dataset.level = level;
+        li.className = 'log-item px-lg py-md flex flex-col gap-xs hover:bg-surface-container-low transition-colors duration-state-change ease-state-change';
+
+        const badgeClass = level === 'SUCCESS'
+          ? 'bg-success-container text-on-success-container'
+          : level === 'PULSE'
+            ? 'bg-tertiary-container text-on-tertiary-container'
+            : 'bg-surface-container-high text-on-surface-variant';
+
+        li.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm ${badgeClass}">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">${level}</span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ID: ${Date.now()}</span>
+            </div>
+            <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${nowIso}</time>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">${message}</p>
+          ${details ? `<p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">${details}</p>` : ''}
+        `;
+        logList.prepend(li);
+        applyFilter(activeFilter);
+      }
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(swiftCode);
+          }
+        } catch (err) {
+          // Sandboxed iframe fallback
+        }
+        copyLabel.textContent = 'Código copiado';
+        copyIcon.textContent = 'check';
+        appendLog('SUCCESS', 'Código Swift exportado al portapapeles.', 'NeuroBINEngineConfig · SQ-3000_G6');
+        setTimeout(() => {
+          copyLabel.textContent = 'Copiar código Swift';
+          copyIcon.textContent = 'content_copy';
+        }, 1800);
+      });
+
+      liveBtn.addEventListener('click', () => {
+        sessionActive = !sessionActive;
+        if (sessionActive) {
+          liveLabel.textContent = 'Detener sesión en vivo';
+          liveIcon.textContent = 'stop';
+          appendLog('PULSE', 'Sesión NeuroBIN Live Engine activa bajo Namespace ℵ₁', 'Pulso operativo: Na_K_97.050GHz_VIVA');
+        } else {
+          liveLabel.textContent = 'Iniciar sesión en vivo';
+          liveIcon.textContent = 'play_arrow';
+          appendLog('INFO', 'Sesión NeuroBIN Live Engine en espera.', 'Nodo SQ-3000_G6 · SRT 100%');
+        }
+      });
+
+      const nodeCoords = { lat: 19.4326, lng: -99.1332 };
+      const mapEl = document.getElementById('neurobin-map');
+      const mapFallback = document.getElementById('map-fallback');
+      const mapFallbackMsg = document.getElementById('map-fallback-msg');
+      const recenterBtn = document.getElementById('btn-recenter-map');
+      let neuroMap = null;
+
+      window.gm_authFailure = function () {
+        if (mapEl) mapEl.hidden = true;
+        if (mapFallback) mapFallback.hidden = false;
+        if (mapFallbackMsg) {
+          mapFallbackMsg.textContent = 'Google Maps API requirió autorización de dominio para esta vista previa; el nodo SQ-3000_G6 permanece activo en 19.4326° N, 99.1332° W.';
+        }
+      };
+
+      window.initNeuroBINMap = function () {
+        if (!window.google || !window.google.maps || !mapEl) return;
+        try {
+          neuroMap = new google.maps.Map(mapEl, {
+            center: nodeCoords,
+            zoom: 13,
+            mapTypeControl: false,
+            streetViewControl: false,
+            fullscreenControl: true,
+          });
+
+          const marker = new google.maps.Marker({
+            position: nodeCoords,
+            map: neuroMap,
+            title: 'Nodo SQ-3000_G6 — NeuroBIN ALEPH-Σ',
+          });
+
+          new google.maps.Circle({
+            strokeColor: '#005C55',
+            strokeOpacity: 0.7,
+            strokeWeight: 1.5,
+            fillColor: '#0F766E',
+            fillOpacity: 0.12,
+            map: neuroMap,
+            center: nodeCoords,
+            radius: 1800,
+          });
+
+          const infoWindow = new google.maps.InfoWindow({
+            content: '<div style="font-family:Lato,sans-serif;font-size:13px;color:#181C1C;"><strong>Nodo SQ-3000_G6</strong><br/>Namespace ℵ₁ · 97.050 GHz<br/>SRT 100% · Latencia 4.8 ms</div>',
+          });
+
+          marker.addListener('click', () => {
+            infoWindow.open(neuroMap, marker);
+          });
+          infoWindow.open(neuroMap, marker);
+        } catch (err) {
+          window.gm_authFailure();
+        }
+      };
+
+      if (recenterBtn) {
+        recenterBtn.addEventListener('click', () => {
+          if (neuroMap) {
+            neuroMap.panTo(nodeCoords);
+            neuroMap.setZoom(13);
+          }
+          appendLog('INFO', 'Mapa centrado en Nodo SQ-3000_G6 (19.4326, -99.1332).', 'Google Maps · Enlace 97.050 GHz');
+        });
+      }
+
+      const canvas = document.getElementById('audio-waveform-canvas');
+      const rmsReadout = document.getElementById('rms-readout');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let phase = 0;
+
+        function drawWaveform() {
+          const rect = canvas.getBoundingClientRect();
+          const dpr = window.devicePixelRatio || 1;
+          const width = Math.max(300, Math.floor(rect.width));
+          const height = Math.max(120, Math.floor(rect.height));
+
+          if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+          }
+
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+
+          // Reference dB grid lines
+          ctx.strokeStyle = '#E0E3E1';
+          ctx.lineWidth = 1;
+          [0.25, 0.5, 0.75].forEach((ratio) => {
+            const y = Math.round(height * ratio) + 0.5;
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(width, y);
+            ctx.stroke();
+          });
+
+          const midY = height / 2;
+          const ampScale = sessionActive ? 0.38 : 0.24;
+
+          // Secondary harmonic envelope
+          ctx.beginPath();
+          ctx.strokeStyle = '#91B2AD';
+          ctx.lineWidth = 1.5;
+          for (let x = 0; x <= width; x += 2) {
+            const norm = x / width;
+            const env = Math.sin(norm * Math.PI);
+            const y = midY + Math.sin(norm * 22 - phase * 1.4) * (height * ampScale * 0.55) * env;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          // Primary 97.050 GHz carrier + PCM audio waveform
+          ctx.beginPath();
+          ctx.strokeStyle = '#005C55';
+          ctx.lineWidth = 2;
+          for (let x = 0; x <= width; x += 2) {
+            const norm = x / width;
+            const env = 0.25 + 0.75 * Math.sin(norm * Math.PI);
+            const carrier = Math.sin(norm * 42 + phase * 2.1);
+            const mod = Math.cos(norm * 13 - phase * 0.9);
+            const y = midY + carrier * mod * (height * ampScale) * env;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          // Subtle frequency pulse bars along baseline
+          const barCount = 48;
+          const step = width / barCount;
+          ctx.fillStyle = 'rgba(15, 118, 110, 0.16)';
+          for (let i = 0; i < barCount; i++) {
+            const mag = Math.abs(Math.sin(i * 0.45 + phase * 1.6) * Math.cos(i * 0.2 - phase * 0.7));
+            const barH = Math.max(4, mag * (height * (sessionActive ? 0.34 : 0.2)));
+            ctx.fillRect(i * step + 2, height - barH - 6, Math.max(2, step - 4), barH);
+          }
+
+          if (rmsReadout) {
+            const rmsVal = sessionActive
+              ? (-11.8 + Math.sin(phase) * 0.6).toFixed(1)
+              : (-14.2 + Math.sin(phase * 0.5) * 0.2).toFixed(1);
+            rmsReadout.textContent = `RMS: ${rmsVal} dBFS`;
+          }
+
+          phase += sessionActive ? 0.08 : 0.035;
+          requestAnimationFrame(drawWaveform);
+        }
+
+        drawWaveform();
+      }
+    })();
+  </script>
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBKRls4rqnkRlYCmZYYVZCWM3iEhCvYaUc&amp;callback=initNeuroBINMap"></script>
+
+
+</body></html>

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dashboard
+import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Psychology
@@ -22,6 +23,7 @@ import com.example.ui.GeminiAuditScreen
 import com.example.ui.KumiEngineScreen
 import com.example.ui.KumiUiScreen
 import com.example.ui.MapScreen
+import com.example.ui.TopologyScreen
 import com.example.ui.theme.MyApplicationTheme
 
 class MainActivity : ComponentActivity() {
@@ -34,6 +36,7 @@ class MainActivity : ComponentActivity() {
             MyApplicationTheme {
                 var currentTab by remember { mutableIntStateOf(0) }
                 val telemetry by viewModel.telemetry.collectAsState()
+                val runtimeStatus by viewModel.runtimeStatus.collectAsState()
                 val cantorFactorN by viewModel.cantorFactorN.collectAsState()
                 val aiAuditState by viewModel.aiAuditState.collectAsState()
 
@@ -62,12 +65,18 @@ class MainActivity : ComponentActivity() {
                             NavigationBarItem(
                                 selected = currentTab == 3,
                                 onClick = { currentTab = 3 },
-                                icon = { Icon(Icons.Default.Psychology, contentDescription = "IA Neural") },
-                                label = { Text("IA Neural") }
+                                icon = { Icon(Icons.Default.Hub, contentDescription = "Topología") },
+                                label = { Text("Topología") }
                             )
                             NavigationBarItem(
                                 selected = currentTab == 4,
                                 onClick = { currentTab = 4 },
+                                icon = { Icon(Icons.Default.Psychology, contentDescription = "IA Neural") },
+                                label = { Text("IA Neural") }
+                            )
+                            NavigationBarItem(
+                                selected = currentTab == 5,
+                                onClick = { currentTab = 5 },
                                 icon = { Icon(Icons.Default.Map, contentDescription = "Ubicación Maps") },
                                 label = { Text("Mapa") }
                             )
@@ -77,6 +86,7 @@ class MainActivity : ComponentActivity() {
                     when (currentTab) {
                         0 -> DashboardScreen(
                             telemetry = telemetry,
+                            runtimeStatus = runtimeStatus,
                             cantorFactorN = cantorFactorN,
                             onFactorChange = { viewModel.updateCantorFactor(it) },
                             aiAuditState = aiAuditState,
@@ -84,15 +94,19 @@ class MainActivity : ComponentActivity() {
                             modifier = Modifier.padding(innerPadding)
                         )
                         1 -> KumiEngineScreen(
+                            pilotDevice = telemetry.pilotDevice,
                             modifier = Modifier.padding(innerPadding)
                         )
                         2 -> KumiUiScreen(
                             modifier = Modifier.padding(innerPadding)
                         )
-                        3 -> GeminiAuditScreen(
+                        3 -> TopologyScreen(
                             modifier = Modifier.padding(innerPadding)
                         )
-                        4 -> MapScreen(
+                        4 -> GeminiAuditScreen(
+                            modifier = Modifier.padding(innerPadding)
+                        )
+                        5 -> MapScreen(
                             modifier = Modifier.padding(innerPadding)
                         )
                     }

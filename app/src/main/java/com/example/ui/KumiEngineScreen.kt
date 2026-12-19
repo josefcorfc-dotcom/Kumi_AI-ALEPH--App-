@@ -12,9 +12,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.data.PilotDevice
 
 @Composable
-fun KumiEngineScreen(modifier: Modifier = Modifier) {
+fun KumiEngineScreen(
+    pilotDevice: PilotDevice = PilotDevice(),
+    modifier: Modifier = Modifier
+) {
     var selectedPlane by remember { mutableStateOf("II") }
     val scrollState = rememberScrollState()
 
@@ -151,6 +155,11 @@ fun KumiEngineScreen(modifier: Modifier = Modifier) {
                 Text("Infraestructura GCP & Custodia Inmutable", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 Text("Proyecto GCP: cantoriano-leyvajf", style = MaterialTheme.typography.bodySmall)
                 Text("Bucket: gs://kumi-ghost-alef-g6-000155", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                Text(
+                    text = "Piloto: ${pilotDevice.brand} ${pilotDevice.model} (${pilotDevice.deviceCode}) · ${pilotDevice.apkVariant} · ${pilotDevice.abiExpected} · NDK ${pilotDevice.ndkVersion}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }

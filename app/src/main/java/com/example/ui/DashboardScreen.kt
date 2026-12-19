@@ -19,12 +19,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.data.DeviceRuntimeStatus
 import com.example.data.NodeTelemetry
 import com.example.data.AiAuditState
 
 @Composable
 fun DashboardScreen(
     telemetry: NodeTelemetry,
+    runtimeStatus: DeviceRuntimeStatus,
     cantorFactorN: Float,
     onFactorChange: (Float) -> Unit,
     aiAuditState: AiAuditState,
@@ -183,12 +185,18 @@ fun DashboardScreen(
             )
             MetricCard(
                 title = "Hardware TPM",
-                value = telemetry.hardware,
-                subtitle = "Android 14",
+                value = "${telemetry.pilotDevice.brand} ${telemetry.pilotDevice.model} (${telemetry.pilotDevice.deviceCode})",
+                subtitle = "${telemetry.pilotDevice.os} · API ${telemetry.pilotDevice.androidApi}",
                 icon = Icons.Default.PhoneAndroid,
                 modifier = Modifier.weight(1f)
             )
         }
+
+        // Pilot Device Specification & Runtime Verification Card
+        PilotDeviceCard(
+            pilotDevice = telemetry.pilotDevice,
+            runtimeStatus = runtimeStatus
+        )
 
         // Cantor Matrix Fractal View Component
         CantorMatrixView(

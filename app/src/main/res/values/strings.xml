@@ -1,3 +1,25 @@
 <resources>
     <string name="app_name">Neurobin Aleph</string>
+    <string name="pilot_device_title">Dispositivo Piloto (JNI)</string>
+    <string name="pilot_device_subtitle">Perfil de hardware objetivo y verificación en ejecución</string>
+    <string name="pilot_device_brand">Marca</string>
+    <string name="pilot_device_model">Modelo</string>
+    <string name="pilot_device_code">Código</string>
+    <string name="pilot_device_os">Sistema Operativo</string>
+    <string name="pilot_device_android_api">Android / API</string>
+    <string name="pilot_device_software">Versión de Software</string>
+    <string name="pilot_device_abi">ABI Esperada</string>
+    <string name="pilot_device_apk">Variante APK</string>
+    <string name="pilot_device_native">Nativo (JNI)</string>
+    <string name="pilot_device_ndk">Versión NDK</string>
+    <string name="pilot_device_native_enabled">Habilitado</string>
+    <string name="pilot_device_native_disabled">Deshabilitado</string>
+    <string name="pilot_device_runtime_title">Verificación del entorno actual</string>
+    <string name="pilot_device_runtime_match">Entorno compatible</string>
+    <string name="pilot_device_runtime_mismatch">Diferente al perfil piloto</string>
+    <string name="pilot_device_show_json">Ver JSON</string>
+    <string name="pilot_device_hide_json">Ocultar JSON</string>
+    <string name="pilot_device_copy_json">Copiar JSON de dispositivo piloto</string>
+    <string name="pilot_device_copied">JSON copiado</string>
+    <string name="pilot_device_ndk_note">Perfil declarativo (no altera la configuración Gradle/NDK del proyecto).</string>
 </resources>

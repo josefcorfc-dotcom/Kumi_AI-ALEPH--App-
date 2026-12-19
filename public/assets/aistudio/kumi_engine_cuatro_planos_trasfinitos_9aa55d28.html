@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kumi Engine ℵ₁ — Cuatro Planos Trasfinitos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6F8F2',
+        'on-secondary-container': '#173532',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#552007',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'success': '#005C55',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F8F2',
+        'on-success-container': '#003733',
+        'background': '#F7FAF8',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-dim': '#D7DBD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'surface-container-highest': '#E0E3E1',
+        'on-surface': '#181C1C',
+        'surface-variant': '#D9E5E2',
+        'on-surface-variant': '#3E4947',
+        'outline': '#56615F',
+        'outline-variant': '#BDC9C6',
+        'inverse-surface': '#2D3130',
+        'inverse-on-surface': '#EEF1F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Identity & Shared Navigation Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-page-margin py-md flex flex-wrap items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">layers</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Kumi Engine ℵ₁ — Planos Trasfinitos</h1>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant">kumi-ai.mx</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container">kumi-aleph-engine@1.0.0</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Folio: <span class="font-mono text-mono-sm">NEUROBIN-VALORACION-20260719-CALF8712186T5</span> · Apache License 2.0
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-md">
+          <div class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-success-container text-on-success-container border border-outline-variant">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Estatus operativo verificado" class="inline-block w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+            <span id="kumi-status-label" data-design-text-token="label-sm" class="font-label text-label-sm">VERIFIED_STABLE · TPM 2.0</span>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="btn-jump-cardinality" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shuffle</span>
+            <span id="jump-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">Salto de cardinalidad</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Navegación principal" class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-page-margin flex items-center gap-xs">
+          <a href="../neurobin-console/ConsolaNeuroBIN.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Consola</span>
+          </a>
+          <a href="../live-tracking/LiveTracking.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">satellite_alt</span>
+            <span data-design-text-token="label-lg">Live Tracking</span>
+          </a>
+          <a href="../network-topology/NetworkTopology.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">Topología</span>
+          </a>
+          <a href="../isc-summary/SumarioISC.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Sumario ISC</span>
+          </a>
+          <a href="../kumi-engine/KumiEngine.html" aria-current="page" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-primary text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+            <span data-design-text-token="label-lg">Kumi Engine ℵ₁</span>
+          </a>
+          <a href="../kumi-ui/KumiUICommandCenter.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+            <span data-design-text-token="label-lg">Kumi-UI</span>
+          </a>
+          <a href="../aea-foundation/FundamentacionAEA.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">functions</span>
+            <span data-design-text-token="label-lg">Fundamentación AEA</span>
+          </a>
+          <a href="../cantor-recursion/RecursionCantor.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">neurology</span>
+            <span data-design-text-token="label-lg">Recursión Cantor</span>
+          </a>
+          <a href="../kumi-four-layer-demo/KumiFourLayerDemo.html" class="inline-flex items-center gap-xs px-md py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg">Demo 4 Capas</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-xl flex flex-col gap-xl">
+
+      <!-- 4-Metric PQC, Hardware & Transport Strip -->
+      <section aria-label="Parámetros criptográficos y de transporte" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Cifrado PQC</h2>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">enhanced_encryption</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">ML-KEM-1024_Σ / 768</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">+ AES-256-GCM</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Atestación Hardware</h2>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">verified_user</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">TPM 2.0</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">OPPO CPH2669</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Red y Transporte</h2>
+            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">cell_tower</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">UHDF 97.50 GHz</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">APN internet.kumi-ai.mx · Banda L</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Latencia SRT / GNSS</h2>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">satellite_alt</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">0.048 ms</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">GNSS-UNICORE-UC9810</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Four Transfinite Cartesian Planes -->
+      <section aria-label="Estructura de los Cuatro Planos Cartesianos Trasfinitos" class="flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Cuatro Planos Cartesianos Trasfinitos (Aritmética de Cantor)</h2>
+          <span id="active-plane-indicator" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container">Plano activo: II · Continuo (ℵ₁)</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+          <!-- Plane I -->
+          <article data-plane="I" class="plane-card h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-md cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-sm">
+              <header class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-surface-container-high text-on-surface">I · ℵ₀</span>
+                <span class="plane-state font-label text-label-sm text-outline" data-design-text-token="label-sm">EN ESPERA</span>
+              </header>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Plano de lo Denumerable</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Gestión de índices, metadatos y claves públicas mediante ordenamiento estándar y verificación secuencial.
+              </p>
+            </div>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant border-t border-outline-variant pt-sm">Fragmento: Índices &amp; Clave Pública</p>
+          </article>
+
+          <!-- Plane II (Default Active) -->
+          <article data-plane="II" class="plane-card h-full bg-surface-container-lowest border-2 border-primary rounded-md p-lg flex flex-col justify-between gap-md cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-sm">
+              <header class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container">II · ℵ₁ / 2^ℵ₀</span>
+                <span class="plane-state font-label text-label-sm text-primary" data-design-text-token="label-sm">ACTIVO</span>
+              </header>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Plano del Continuo</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Encriptación de flujo de datos y señales analógicas con probabilidad de colisión infinitesimal.
+              </p>
+            </div>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary border-t border-outline-variant pt-sm">Lógica de reconstrucción Aleph</p>
+          </article>
+
+          <!-- Plane III -->
+          <article data-plane="III" class="plane-card h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-md cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-sm">
+              <header class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-surface-container-high text-on-surface">III · 2^ℵ₁</span>
+                <span class="plane-state font-label text-label-sm text-outline" data-design-text-token="label-sm">EN ESPERA</span>
+              </header>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Plano de las Partes</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Configuraciones de red y estados aleatorios; clave como función de selección sobre conjunto de potencia.
+              </p>
+            </div>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant border-t border-outline-variant pt-sm">Corazón de Encriptación Aleph</p>
+          </article>
+
+          <!-- Plane IV -->
+          <article data-plane="IV" class="plane-card h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-md cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-sm">
+              <header class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-tertiary-container text-on-tertiary-container">IV · Inaccesible</span>
+                <span class="plane-state font-label text-label-sm text-outline" data-design-text-token="label-sm">EN ESPERA</span>
+              </header>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Cardinales Superiores</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Entropía pura y seguridad cuántica mediante ruido blanco matemático y función de colapso privada.
+              </p>
+            </div>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary border-t border-outline-variant pt-sm">Protección PQC / Colapso</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bottom Split: Aleph AEA Protocol (7 cols) & GCP / Defense / Custody (5 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+        <!-- Left 7 Cols: Encriptación Aleph AEA & Resiliencia -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Encriptación Aleph AEA y Resiliencia Operativa</h2>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-sm py-xs rounded-sm bg-success-container text-on-success-container">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">AEA DINÁMICO</span>
+            </span>
+          </header>
+
+          <div class="p-lg flex flex-col gap-lg">
+            <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fragmentación Transfinita</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                El mensaje original se fragmenta entre planos: una porción reside en <span class="font-mono text-mono-sm text-on-surface">ℵ₀</span> mientras la lógica de reconstrucción se oculta en la densidad de <span class="font-mono text-mono-sm text-primary">ℵ₁</span>.
+              </p>
+            </div>
+
+            <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Salto de Cardinalidad</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Durante la transmisión la clave salta entre planos. Los ataques basados en conjuntos finitos encuentran una paradoja de autorreferencia (Russell), bloqueando el descifrado.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <div class="p-md rounded-sm border border-outline-variant flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Sostenibilidad</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Menor esfuerzo computacional al jerarquizar la información antes del procesamiento.</p>
+              </div>
+              <div class="p-md rounded-sm border border-outline-variant flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Resiliencia</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Integridad de datos garantizada ante perturbaciones externas mediante teoría de Cantor.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right 5 Cols: GCP Infrastructure, Defense Module & Integrity Seals -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+          <header class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Infraestructura GCP y Defensa</h2>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">cloud_done</span>
+          </header>
+
+          <dl class="grid grid-cols-1 gap-sm">
+            <div class="flex flex-col gap-xs">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Proyecto GCP / Firebase</dt>
+              <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">cantoriano-leyvajf (017156-C4E7ED-50B19F)</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Bucket Principal</dt>
+              <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">gs://kumi-ghost-alef-g6-000155</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Runtime Cloud Run Gen2</dt>
+              <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">neurobin-aleph-v28-4 · Rust, Kotlin K2, Python</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Módulo Defensivo (Ucrania)</dt>
+              <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">kumi-aleph-engine@1.0.0 · v1.0.0-ukraine-defense</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Sello de Integridad (BLAKE3 / SHA3-512)</dt>
+              <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface break-all">0x97050TGM-CALF-871218-V26</dd>
+            </div>
+          </dl>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const planeNames = {
+        'I': 'Plano activo: I · Denumerable (ℵ₀)',
+        'II': 'Plano activo: II · Continuo (ℵ₁)',
+        'III': 'Plano activo: III · Partes (2^ℵ₁)',
+        'IV': 'Plano activo: IV · Cardinales Inaccesibles'
+      };
+      const order = ['I', 'II', 'III', 'IV'];
+      let currentIdx = 1;
+
+      const cards = document.querySelectorAll('.plane-card');
+      const indicator = document.getElementById('active-plane-indicator');
+      const jumpBtn = document.getElementById('btn-jump-cardinality');
+
+      function setActivePlane(planeId) {
+        currentIdx = order.indexOf(planeId);
+        indicator.textContent = planeNames[planeId] || planeNames['II'];
+
+        cards.forEach((card) => {
+          const active = card.dataset.plane === planeId;
+          const stateEl = card.querySelector('.plane-state');
+          if (active) {
+            card.classList.remove('border', 'border-outline-variant');
+            card.classList.add('border-2', 'border-primary');
+            stateEl.textContent = 'ACTIVO';
+            stateEl.classList.remove('text-outline');
+            stateEl.classList.add('text-primary');
+          } else {
+            card.classList.remove('border-2', 'border-primary');
+            card.classList.add('border', 'border-outline-variant');
+            stateEl.textContent = 'EN ESPERA';
+            stateEl.classList.remove('text-primary');
+            stateEl.classList.add('text-outline');
+          }
+        });
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => setActivePlane(card.dataset.plane));
+      });
+
+      jumpBtn.addEventListener('click', () => {
+        const nextPlane = order[(currentIdx + 1) % order.length];
+        setActivePlane(nextPlane);
+      });
+    })();
+  </script>
+
+
+</body></html>
